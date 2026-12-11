@@ -75,7 +75,7 @@ const abrir=()=>document.body.classList.remove('locked');
 let ok=false;try{ok=localStorage.getItem('solpa')==='1'}catch(e){}
 if(ok){abrir();return}
 async function h(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function tentar(){if(await h(document.getElementById('cod').value.trim().toUpperCase())===H){try{localStorage.setItem('solpa','1')}catch(e){}abrir()}else document.getElementById('codErro').hidden=false}
+async function tentar(){if(await h(document.getElementById('cod').value.replace(/\s+/g,'').toUpperCase())===H){try{localStorage.setItem('solpa','1')}catch(e){}abrir()}else document.getElementById('codErro').hidden=false}
 document.getElementById('entrar').addEventListener('click',tentar);
 document.getElementById('cod').addEventListener('keydown',e=>{if(e.key==='Enter')tentar()});})();
 </script>

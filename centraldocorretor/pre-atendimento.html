@@ -216,7 +216,7 @@ document.querySelectorAll('#filtros button').forEach(b=>b.addEventListener('clic
 function abrir(){document.getElementById('gate').hidden=true;document.getElementById('app').hidden=false;calc()}
 let ok=false;try{ok=localStorage.getItem('solpa')==='1'}catch(e){}
 if(ok)abrir();else document.getElementById('gate').hidden=false;
-const tentar=async()=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('cod').value.trim().toUpperCase()));if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===CODIGO_H){try{localStorage.setItem('solpa','1')}catch(e){}abrir()}else document.getElementById('codErro').hidden=false};
+const tentar=async()=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('cod').value.replace(/\s+/g,'').toUpperCase()));if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===CODIGO_H){try{localStorage.setItem('solpa','1')}catch(e){}abrir()}else document.getElementById('codErro').hidden=false};
 document.getElementById('entrar').addEventListener('click',tentar);
 document.getElementById('cod').addEventListener('keydown',e=>{if(e.key==='Enter')tentar()});
 }

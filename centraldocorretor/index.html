@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Central do Corretor</title>
+<meta name="claude:search" content="Portal de vendas da equipe de corretores: cartões de cada empreendimento com localização, metragem, dormitórios, botão para abrir o book e a tabela de preços do mês, busca por nome ou bairro, e atalhos para pré-atendimento, cadastro e política comercial. Material de apoio do corretor, central de books.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work · IDEA a pasta de vendas do plantão, um cartão por empreendimento
+   PICTURE a faixa solar do topo com a busca e os 5 cartões em grade
+   COLOUR branco, tinta #151515, sol #f6a400, cinza linhas · TYPE Inter Tight 800 + Inter
+   LAYOUT laptop: topo amarelo, atalhos, grade de 3; celular: 1 coluna */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#111);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#151515,#f1f1f1);--mut:light-dark(#62666d,#a8a8a8);--line:light-dark(#e8e8e4,#2c2c2c);--sun:#f6a400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:auto}
+.hero{background:var(--sun);color:#151515;padding-block:clamp(28px,5vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px "Inter Tight",sans-serif;margin-bottom:18px}
+.logo{width:40px;height:40px;border-radius:50%;background:#151515;color:var(--sun);display:grid;place-items:center;font:800 18px "Inter Tight"}
+.hero h1{font:800 clamp(34px,5.4vw,56px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0;max-width:16ch}
+.hero p{margin:10px 0 18px;max-width:56ch;font-size:17px}
+.busca{display:flex;gap:8px;max-width:560px}
+.busca input{flex:1;font:inherit;font-size:16px;padding:13px 16px;border-radius:999px;border:0;background:#fff;color:#151515}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:-26px;position:relative}
+.at{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.at b{font:800 17px "Inter Tight",sans-serif}.at span{color:var(--mut);font-size:14px}
+h2{font:800 26px "Inter Tight",sans-serif;margin:34px 0 4px}
+.sub{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
+.tag{font-size:13px;font-weight:600;color:var(--mut)}
+.card h3{margin:0;font:800 22px/1.1 "Inter Tight",sans-serif}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:light-dark(#fff3d6,#2b2210)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{font-weight:600;font-size:15px;padding:11px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.pri{background:var(--ink);color:var(--bg)}.sec{background:var(--sun);color:#151515}
+.ent{font-size:14px}.ent b{font-variant-numeric:tabular-nums}
+.vazio{color:var(--mut)}
+.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding-bottom:48px}
+.como div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.como b{display:block;font:800 17px "Inter Tight",sans-serif;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding-block:18px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body class="locked">
+<style>body.locked>*:not(#gate):not(script):not(style){display:none!important}#gate{display:none;max-width:420px;margin:12vh auto;padding:0 16px;gap:12px}body.locked #gate{display:grid}#gate input{font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}#gate button{font:700 16px 'Inter Tight',sans-serif;padding:12px;border:0;border-radius:10px;background:var(--sun);color:#151515;cursor:pointer}#gate .erro{color:#c0392b;margin:0}</style>
+<div id="gate">
+  <h1 style="font:700 34px/1.1 'Inter Tight',sans-serif;margin:0">Central do Corretor</h1>
+  <p style="margin:0;color:var(--mut)">Área dos corretores da equipe da Jéssika Rovigo. Digite o código uma vez; ele fica salvo neste aparelho.</p>
+  <label for="cod">Código de acesso</label><input id="cod" type="password" autocomplete="off">
+  <button id="entrar" type="button">Entrar</button>
+  <p class="erro" id="codErro" hidden>Código incorreto. Peça o código à Jéssika.</p>
+</div>
+<script>
+(function(){const H='7401d83e57410419d6c3005478da0790f05166780321ed31b416bf79fc043695';
+const abrir=()=>document.body.classList.remove('locked');
+let ok=false;try{ok=localStorage.getItem('solpa')==='1'}catch(e){}
+if(ok){abrir();return}
+async function h(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function tentar(){if(await h(document.getElementById('cod').value.trim().toUpperCase())===H){try{localStorage.setItem('solpa','1')}catch(e){}abrir()}else document.getElementById('codErro').hidden=false}
+document.getElementById('entrar').addEventListener('click',tentar);
+document.getElementById('cod').addEventListener('keydown',e=>{if(e.key==='Enter')tentar()});})();
+</script>
+
+<header class="hero band"><div class="wrap">
+  <div class="brand"><span class="logo">J</span> Equipe da Jéssika · Sol Construtora</div>
+  <h1>Central do Corretor</h1>
+  <p>Books, tabelas de dezembro/2026 e política comercial dos empreendimentos Sol.</p>
+  <div class="busca"><input id="q" type="search" placeholder="Buscar por nome, bairro ou dormitórios" aria-label="Buscar empreendimento"></div>
+</div></header>
+<main class="band"><div class="wrap">
+  <nav class="atalhos" aria-label="Atalhos">
+    <a class="at" href="pre-atendimento.html"><b>Pré-atendimento</b><span>Ato, parcela e renda: veja o que cabe no bolso</span></a>
+    <a class="at" href="tabelas/politica-comercial-nov26.jpg" target="_blank" rel="noopener"><b>Política comercial</b><span>Bônus, parcelamento e comprometimento de renda</span></a>
+    <a class="at" href="https://forms.gle/s3CKYHiRhEHxPRGeA" target="_blank" rel="noopener"><b>Cadastro de parceiro</b><span>Imobiliária ou corretor PJ, em 2 minutos</span></a>
+    <a class="at" href="https://wa.me/5511917067617" target="_blank" rel="noopener"><b>Falar com a Jéssika</b><span>Dúvida, simulação ou visita agendada</span></a>
+  </nav>
+  <h2 id="empreendimentos">Empreendimentos</h2>
+  <p class="sub">Tabelas de dezembro de 2026 (data-base 01/12/2026). Confira sempre a tabela vigente antes de fechar proposta.</p>
+  <div class="grid" id="grid"></div>
+  <p class="vazio" id="vazio" hidden>Nada encontrado. Tente outro nome ou bairro.</p>
+  <h2>Como usar</h2>
+  <div class="como">
+    <div><b>No plantão</b>Abra o book no celular para mostrar planta e lazer, e a tabela para escolher a unidade junto com o cliente.</div>
+    <div><b>Antes da visita</b>Faça o pré-atendimento com ato, parcela e renda e chegue com 2 ou 3 unidades que cabem no bolso.</div>
+    <div><b>Para fechar</b>Siga a política comercial: financiamento ideal acima de 75%, parcelas até as chaves e pós-chaves de até 5%.</div>
+  </div>
+</div></main>
+<footer class="band"><div class="wrap">Portal interno da equipe da Jéssika Rovigo, gerente da Sol Construtora. Valores e condições sujeitos a alteração e à aprovação da construtora.</div></footer>
+<script>
+{
+const D=id=>'https://drive.google.com/file/d/'+id+'/view';
+const E=[
+ {n:'Bosque das Cerejeiras',t:'Sol Bonsucesso · Guarulhos',d:'Condomínio do complexo Sol Bonsucesso, perto do Terminal Pimentas e do Shopping Bonsucesso.',c:['2 dorms.','1 vaga ou sem vaga'],ent:'09/2027',parc:'Ato + 11 parcelas (set/27) + 48 meses pós-chaves (5%)',book:D('16e5mgwZKqC3qmkExCFxKTsl0AUMUcG_1'),tab:'tabelas/cerejeiras-dez26.pdf',k:'bonsucesso guarulhos pimentas 2 dormitorios'},
+ {n:'Sol Moment Picanço',t:'Lançamento · Picanço, Guarulhos',d:'Apartamentos de 1 ou 2 dormitórios, com opção de suíte e vaga, perto do Parque Shopping Maia.',c:['33–72 m²','1 ou 2 dorms.','Lazer'],ent:'09/2029',parc:'Ato + 33 parcelas (até ago/29)',book:D('1TB2leB4EqNsMxitFtwm0f9nkDXPI_cBU'),tab:'tabelas/moment-dez26.pdf',k:'picanco guarulhos 1 2 dormitorios suite'},
+ {n:'Sol Connection Mooca',t:'São Paulo · Mooca',d:'Em frente à Estação Bresser-Mooca e ao lado da Radial Leste.',c:['29–57 m²','1 ou 2 dorms.','Terraço'],ent:'06/2028',parc:'Ato + 21 parcelas (jun/28) + 31 meses pós-chaves (5%)',book:D('1Dar3zcUB85Ng5JVxC04i8Jzgv5Y24Wfv'),tab:'tabelas/connection-dez26.pdf',k:'mooca bresser sao paulo radial leste 1 2 dormitorios'},
+ {n:'Sol Clube Maia',t:'Guarulhos · Centro',d:'Projeto com 2 ou 3 dormitórios, opções de suíte e terraço, com lazer completo.',c:['41–58 m²','2 ou 3 dorms.','1 ou 2 vagas'],ent:'10/2029',parc:'Ato + 12 parcelas (out/27) + 48 meses pós-chaves (5%)',book:D('15vDtbXS2kZ_Hrq4fMppaOsLJVf_YXD_0'),tab:'tabelas/clube-maia-dez26.pdf',k:'maia centro guarulhos 2 3 dormitorios suite terraco'},
+ {n:'Sol Bosque dos Jequitibás',t:'2ª fase · Sol Bonsucesso, Guarulhos',d:'Perto do Terminal Pimentas, em frente ao Roldão e ao lado do Shopping Bonsucesso.',c:['34–38 m²','2 dorms.','400 unidades'],ent:'06/2029',parc:'Ato + 31 parcelas (até jun/29)',book:D('1kHFvCeZcFfTN3Osi2TTWICi7Fxs85BBa'),tab:'tabelas/jequitibas-dez26.pdf',k:'bonsucesso guarulhos pimentas 2 dormitorios'}];
+const g=document.getElementById('grid');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const cards=E.map(x=>{
+  const a=el('article','card');a.dataset.k=(x.n+' '+x.t+' '+x.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const ch=el('div','chips');x.c.forEach(c=>ch.append(el('span','',c)));
+  const en=el('div','ent');en.append('Entrega ',el('b','',x.ent),' · ',x.parc);
+  const bt=el('div','btns');
+  const b1=el('a','btn pri','Abrir book ↗');b1.href=x.book;b1.target='_blank';b1.rel='noopener';
+  const b2=el('a','btn sec','Tabela dez/26');b2.href=x.tab;b2.target='_blank';b2.rel='noopener';bt.append(b1,b2);
+  a.append(el('div','tag',x.t),el('h3','',x.n),el('p','',x.d),ch,en,bt);return a});
+g.append(...cards);
+document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();let n=0;cards.forEach(c=>{const ok=!q||q.split(/\s+/).every(w=>c.dataset.k.includes(w));c.hidden=!ok;if(ok)n++});document.getElementById('vazio').hidden=n>0});
+}
+</script>
+
+</body>
+</html>

@@ -53,9 +53,13 @@ button,.btn{font:600 15px Inter,sans-serif;border:0;border-radius:999px;padding:
 .ok{color:var(--ok)}
 .aviso{font-size:13px;color:var(--mut)}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
-.filtros{background:light-dark(#efede8,#222);padding:4px;border-radius:999px;display:inline-flex!important}
-.filtros button{padding:8px 16px;min-height:40px;background:transparent;border:0;color:var(--ink)}
+.filtros{background:light-dark(#efede8,#222);padding:4px;border-radius:999px;display:flex!important;flex-wrap:nowrap!important;width:fit-content;max-width:100%}
+.filtros button{white-space:nowrap;font-size:14px;padding:8px 14px;min-height:40px;background:transparent;border:0;color:var(--ink)}
 .filtros button[aria-pressed=true]{background:var(--sun);color:#141414;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ver{width:100%;min-height:52px;font-size:17px;border-radius:12px}
+@media(min-width:900px){.ver{display:none!important}}
+.envio{margin-top:18px}
+html{scroll-behavior:smooth}#unidades{scroll-margin-top:12px}
 .passo{display:flex;align-items:center;gap:10px;font:700 20px 'Inter Tight',sans-serif;margin:0 0 4px}
 .passo span{width:30px;height:30px;border-radius:50%;background:#1d1d1f;color:#f29f05;display:grid;place-items:center;font-size:16px;flex:none}
 .voltar{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#141414;background:rgba(255,255,255,.55);padding:8px 14px;border-radius:999px;text-decoration:none;margin-bottom:12px}
@@ -79,29 +83,27 @@ button,.btn{font:600 15px Inter,sans-serif;border:0;border-radius:999px;padding:
 <header class="band top"><div class="wrap">
   <a class="voltar" href="index.html">← Central do Corretor</a>
   <h1>Pré-atendimento Sol</h1>
-  <p>Preencha com o cliente e veja na hora quais unidades cabem no bolso dele.</p>
+  <p>Use só quando o cliente insiste em simular antes da visita, para ver se ele está qualificado. A simulação oficial é sempre feita na mesa, com o coordenador.</p>
 </div></header>
 <main class="band"><div class="wrap grid">
   <form class="ficha" id="ficha" autocomplete="off">
     <h2 class="passo"><span>1</span>Dados do cliente</h2>
-    <label for="ato">Quanto o cliente tem hoje para o ato<small>Valor em reais disponível agora</small><input id="ato" inputmode="numeric" placeholder="R$ 10.000"></label>
-    <label for="parc">Parcela confortável por mês até as chaves<input id="parc" inputmode="numeric" placeholder="R$ 1.500"></label>
-    <label for="renda">Renda bruta da família por mês<small>Somando todos que vão compor a renda</small><input id="renda" inputmode="numeric" placeholder="R$ 6.000"></label>
+    <label for="ato">Quanto o cliente tem hoje para o ato<small>Opcional. Deixe em branco para o simulador calcular o ato necessário</small><input id="ato" inputmode="numeric" placeholder="Em branco se não souber"></label>
+    <label for="parc">Parcela confortável por mês até as chaves<input id="parc" inputmode="numeric" placeholder="Ex.: R$ 1.500"></label>
+    <label for="renda">Renda bruta da família por mês<small>Somando todos que vão compor a renda</small><input id="renda" inputmode="numeric" placeholder="Ex.: R$ 6.000"></label>
     <div class="row">
       <label for="fgts">FGTS (opcional)<small>Entra só na entrega, junto com o financiamento</small><input id="fgts" inputmode="numeric" placeholder="R$ 0"></label>
       <label for="emp">Empreendimento<select id="emp"><option value="">Todos</option></select></label>
     </div>
     <label class="chk"><input id="cotista" type="checkbox"> Tem 3 anos ou mais de carteira assinada (somando)</label>
     <div class="resumo" id="resumo" aria-live="polite">Preencha os campos para ver o enquadramento.</div>
-    <label for="corretor">Seu nome (corretor)<input id="corretor" placeholder="Nome"></label>
-    <a class="btn wa" id="zap" href="https://wa.me/5511917067617" target="_blank" rel="noopener">💬 Enviar simulação para a Jéssika</a>
-    <p class="aviso">Simulação estimada, sem valor de proposta. Taxas, cota, subsídio e avaliação dependem da análise do banco. Tabelas da Sol de dezembro/2026 (data-base 01/12/2026) e política comercial de novembro/2026: parcela em obra até 30% da renda, pós-chaves até 10%.</p>
+    <a class="btn pri ver" id="ver" href="#unidades">Ver unidades ↓</a>
   </form>
   <section>
-    <h2 class="passo"><span>2</span>Unidades que cabem</h2>
+    <h2 class="passo" id="unidades"><span>2</span>Unidades que cabem</h2>
     <div class="filtros" id="filtros" role="group" aria-label="Mostrar">
-      <button type="button" data-f="cabe" aria-pressed="true">Cabem no bolso</button>
-      <button type="button" data-f="todas" aria-pressed="false">Todas as disponíveis</button>
+      <button type="button" data-f="cabe" aria-pressed="true">Só as que cabem</button>
+      <button type="button" data-f="todas" aria-pressed="false">Todas</button>
     </div>
     <div class="row" style="margin-bottom:14px">
       <label for="dorm">Dormitórios<select id="dorm"><option value="">Todos</option><option value="2">2 dormitórios</option><option value="3">3 dormitórios</option></select></label>
@@ -122,6 +124,12 @@ button,.btn{font:600 15px Inter,sans-serif;border:0;border-radius:999px;padding:
     </details>
     <p id="contagem" class="aviso" style="margin:0 0 10px"></p>
     <div class="cards" id="cards"></div>
+    <div class="ficha envio">
+      <h2 class="passo"><span>3</span>Enviar para a Jéssika</h2>
+        <label for="corretor">Seu nome (corretor)<input id="corretor" placeholder="Nome"></label>
+    <a class="btn wa" id="zap" href="https://wa.me/5511917067617" target="_blank" rel="noopener">💬 Enviar simulação para a Jéssika</a>
+    <p class="aviso">Simulação estimada, sem valor de proposta. Taxas, cota, subsídio e avaliação dependem da análise do banco. Tabelas da Sol de dezembro/2026 (data-base 01/12/2026) e política comercial de novembro/2026: parcela em obra até 30% da renda, pós-chaves até 10%.</p>
+    </div>
   </section>
 </div></main>
 </div>
@@ -156,38 +164,50 @@ function enq(renda,cot){
 }
 let filtro='cabe';
 function calc(){
+  const inv=!document.getElementById('ato').value.trim();
   const ato=num('ato'),parc=num('parc'),renda=num('renda'),fgts=num('fgts'),cot=document.getElementById('cotista').checked,emp=document.getElementById('emp').value,dsel=document.getElementById('dorm').value,amin=+document.getElementById('area').value;
   document.getElementById('resumo').innerHTML=enq(renda,cot);
   const res=U.filter(u=>(!emp||u.e===emp)&&(!dsel||dorms(u)===+dsel)&&(!amin||areaU(u)>=amin)).map(u=>{
     const P=POL[u.e],m=meses(P.fim),l=linha(renda,u.p,cot),fin=l?l.fin:0;
-    const entrada=Math.max(0,u.p-fin-fgts),pos=Math.min(P.pos*u.p,Math.max(0,entrada-ato)),posMens=P.posM?pos/P.posM:0,saldo=Math.max(0,entrada-ato-pos),mens=saldo/m;
+    const entrada=Math.max(0,u.p-fin-fgts);
+    if(inv){
+      const lim=0.30*renda,pe=Math.min(parc,lim),pos=Math.min(P.pos*u.p,entrada),posMens=P.posM?pos/P.posM:0;
+      const atoNec=Math.max(0,entrada-pos-pe*m),saldo=Math.max(0,entrada-pos-atoNec),mens=saldo/m;
+      const cabe=renda>0&&parc>0&&posMens<=0.10*renda;
+      return {...u,m,P,l,fin,entrada,pos,posMens,saldo,mens,cabe,atoNec,acima:parc>lim,lim,baixo:fin<0.75*u.p};
+    }
+    const pos=Math.min(P.pos*u.p,Math.max(0,entrada-ato)),posMens=P.posM?pos/P.posM:0,saldo=Math.max(0,entrada-ato-pos),mens=saldo/m;
     const cabe=renda>0&&parc>0&&mens<=parc&&mens<=0.30*renda&&posMens<=0.10*renda;
     return {...u,m,P,l,fin,entrada,pos,posMens,saldo,mens,cabe,baixo:fin<0.75*u.p};
-  }).filter(x=>filtro==='todas'||x.cabe).sort((a,b)=>a.mens-b.mens);
+  }).filter(x=>filtro==='todas'||x.cabe).sort((a,b)=>inv?a.atoNec-b.atoNec:a.mens-b.mens);
   const c=document.getElementById('contagem');
-  if(!renda||!parc){c.textContent='Preencha ato, parcela e renda para ver o que cabe.';}
+  if(!renda||!parc){c.textContent='Preencha parcela e renda (e o ato, se o cliente souber) para ver o que cabe.';}
+  else if(inv) c.textContent='Sem ato informado: calculei quanto o cliente precisa de ato para pagar '+R(Math.min(parc,0.30*renda))+' por mês até as chaves. '+res.length+' unidades, do menor para o maior ato necessário.';
   else c.textContent=res.length+(filtro==='cabe'?' unidades cabem no bolso do cliente':' unidades disponíveis')+', da menor para a maior entrada mensal.';
+  document.getElementById('ver').textContent=(renda&&parc)?'Ver as '+res.length+' unidades ↓':'Ver unidades ↓';
   const box=document.getElementById('cards');
   const lista=(!renda||!parc)&&filtro==='cabe'?[]:res.slice(0,60);
   box.replaceChildren(...lista.map(x=>{
     const el=document.createElement('article');el.className='card';
     const h=document.createElement('h3');h.textContent=x.e+' · '+(x.b?'Torre '+x.b+' · ':'')+'unidade '+x.u;
-    const s=document.createElement('div');s.className='sub';s.textContent=[x.a?String(x.a).replace('.',',')+' m²':'',x.e==='Clube Maia'?'':x.t,x.g,dorms(x)?dorms(x)+' dorms'+(x.e==='Clube Maia'?' (conferir planta)':''):'dorms: ver book',x.q?'enquadramento '+x.q:'','entrega '+ENT[x.e]].filter(Boolean).join(' · ');
-    const b=document.createElement('div');b.innerHTML='<span class="big">'+R(x.mens)+'</span> <span class="sub">por mês, '+x.m+'x até '+mmaa(x.P.fim)+'</span>'+(x.pos?'<div class="sub">+ pós-chaves: '+R(x.posMens)+'/mês por '+x.P.posM+' meses (até 5%)</div>':'');
+    const s=document.createElement('div');s.className='sub';s.textContent=[x.a?String(x.a).replace('.',',')+' m²':'',x.e==='Clube Maia'||/dorm/.test(x.t)?'':x.t,x.g,dorms(x)?dorms(x)+' dorms'+(x.e==='Clube Maia'?' (conferir planta)':''):'dorms: ver book',x.q?'enquadramento '+x.q:'','entrega '+ENT[x.e]].filter(Boolean).join(' · ');
+    const b=document.createElement('div');b.innerHTML=inv?'<div class="sub">Ato necessário hoje</div><span class="big">'+R(x.atoNec)+'</span> <span class="sub">+ '+R(x.mens)+' por mês, '+x.m+'x até '+mmaa(x.P.fim)+'</span>'+(x.pos?'<div class="sub">+ pós-chaves: '+R(x.posMens)+'/mês por '+x.P.posM+' meses (até 5%)</div>':''):'<span class="big">'+R(x.mens)+'</span> <span class="sub">por mês, '+x.m+'x até '+mmaa(x.P.fim)+'</span>'+(x.pos?'<div class="sub">+ pós-chaves: '+R(x.posMens)+'/mês por '+x.P.posM+' meses (até 5%)</div>':'');
     const reg=document.createElement('div');reg.className='regua';const tot=x.p||1;
-    [[Math.min(ato,x.entrada),'#f29f05'],[x.saldo,'#f6c76a'],[x.pos,'#e7d9b0'],[fgts?Math.min(fgts,x.p):0,'#9cc8ad'],[x.fin,'var(--ok)']].forEach(([v,col])=>{const i=document.createElement('i');i.style.width=(100*v/tot)+'%';i.style.background=col;reg.append(i)});
+    [[inv?x.atoNec:Math.min(ato,x.entrada),'#f29f05'],[x.saldo,'#f6c76a'],[x.pos,'#e7d9b0'],[fgts?Math.min(fgts,x.p):0,'#9cc8ad'],[x.fin,'var(--ok)']].forEach(([v,col])=>{const i=document.createElement('i');i.style.width=(100*v/tot)+'%';i.style.background=col;reg.append(i)});
     const kv=document.createElement('div');kv.className='kv';
-    [['Valor com desconto',R(x.p)],['Ato (hoje)',R(Math.min(ato,x.entrada))],['Parcelas em obra (total)',R(x.saldo)],['Pós-chaves (5%)',R(x.pos)],['Financiamento estimado'+(x.l?' ('+x.l.nome+')':'')+', na entrega',R(x.fin)]].concat(fgts?[['FGTS, na entrega',R(Math.min(fgts,x.p))]]:[]).forEach(([k,v])=>{const a=document.createElement('span');a.textContent=k;const bb=document.createElement('b');bb.textContent=v;kv.append(a,bb)});
-    const t=document.createElement('div');t.innerHTML=(x.cabe?'<span class="tag ok">Cabe no bolso</span>':'<span class="tag">Passa da parcela</span>')+(x.baixo&&renda?' <span class="tag">Financiamento abaixo de 75%: completar 80% com ato, FGTS e parcelas</span>':'');
+    [['Valor com desconto',R(x.p)],[inv?'Ato necessário (hoje)':'Ato (hoje)',R(inv?x.atoNec:Math.min(ato,x.entrada))],['Parcelas em obra (total)',R(x.saldo)],['Pós-chaves (5%)',R(x.pos)],['Financiamento estimado'+(x.l?' ('+x.l.nome+')':'')+', na entrega',R(x.fin)]].concat(fgts?[['FGTS, na entrega',R(Math.min(fgts,x.p))]]:[]).forEach(([k,v])=>{const a=document.createElement('span');a.textContent=k;const bb=document.createElement('b');bb.textContent=v;kv.append(a,bb)});
+    const t=document.createElement('div');t.innerHTML=inv?((x.acima?'<span class="tag">Parcela pedida passa de 30% da renda: considerei '+R(x.lim)+'</span> ':'')+(x.atoNec===0?'<span class="tag ok">Parcela cobre a entrada sem ato extra</span>':'')+(x.baixo&&renda?' <span class="tag">Financiamento abaixo de 75%: completar 80% com ato, FGTS e parcelas</span>':'')):(x.cabe?'<span class="tag ok">Cabe no bolso</span>':'<span class="tag">Passa da parcela</span>')+(x.baixo&&renda?' <span class="tag">Financiamento abaixo de 75%: completar 80% com ato, FGTS e parcelas</span>':'');
     const ch=document.createElement('div');ch.className='ch';ch.append(h);const cb=document.createElement('div');cb.className='cb';cb.append(s,b,reg,kv,t);el.append(ch,cb);return el;
   }));
-  const top=res.filter(x=>x.cabe).slice(0,3).map(x=>'• '+x.e+' un. '+x.u+(x.b?' (Torre '+x.b+')':'')+': '+R(x.mens)+'/mês até as chaves').join('\n');
+  const top=res.filter(x=>x.cabe).slice(0,3).map(x=>'• '+x.e+' un. '+x.u+(x.b?' (Torre '+x.b+')':'')+': '+(inv?'ato necessário '+R(x.atoNec)+' + ':'')+R(x.mens)+'/mês até as chaves').join('\n');
   const nome=document.getElementById('corretor').value.trim();
-  const txt='Oi, Jéssika! '+(nome?'Aqui é '+nome+'. ':'')+'Fiz o pré-atendimento de um cliente:\nAto: '+R(ato)+'\nParcela confortável: '+R(parc)+'\nRenda: '+R(renda)+(fgts?'\nFGTS: '+R(fgts):'')+(emp?'\nInteresse: '+emp:'')+(top?'\nOpções que cabem:\n'+top:'')+'\nPode me ajudar a seguir?';
+  const txt='Oi, Jéssika! '+(nome?'Aqui é '+nome+'. ':'')+'Fiz o pré-atendimento de um cliente:\nAto: '+(inv?'não informado (calculei o ato necessário)':R(ato))+'\nParcela confortável: '+R(parc)+'\nRenda: '+R(renda)+(fgts?'\nFGTS: '+R(fgts):'')+(emp?'\nInteresse: '+emp:'')+(top?'\nOpções que cabem:\n'+top:'')+'\nPode me ajudar a seguir?';
   document.getElementById('zap').href='https://wa.me/5511917067617?text='+encodeURIComponent(txt);
 }
 const sel=document.getElementById('emp');[...new Set(U.map(u=>u.e))].sort().forEach(e=>sel.append(new Option(e+' (entrega '+ENT[e]+')',e)));
 document.getElementById('ficha').addEventListener('input',calc);
+['ato','parc','renda','fgts'].forEach(id=>{const i=document.getElementById(id);i.addEventListener('input',()=>{const d=i.value.replace(/\D/g,'');i.value=d?'R$ '+(+d).toLocaleString('pt-BR'):''})});
+document.getElementById('corretor').addEventListener('input',calc);
 ['dorm','area'].forEach(id=>document.getElementById(id).addEventListener('change',calc));
 document.getElementById('ficha').addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('#filtros button').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.f;document.querySelectorAll('#filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));

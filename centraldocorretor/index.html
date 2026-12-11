@@ -27,24 +27,35 @@ a{color:inherit;text-decoration:none}
 .hero p{margin:10px 0 18px;max-width:56ch;font-size:17px}
 .busca{display:flex;gap:8px;max-width:560px}
 .busca input{flex:1;font:inherit;font-size:16px;padding:13px 16px;border-radius:999px;border:0;background:#fff;color:#151515}
-.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:-26px;position:relative}
-.at{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-.at b{font:800 17px "Inter Tight",sans-serif}.at span{color:var(--mut);font-size:14px}
-h2{font:800 26px "Inter Tight",sans-serif;margin:34px 0 4px}
-.sub{color:var(--mut);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;padding-bottom:40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
-.tag{font-size:13px;font-weight:600;color:var(--mut)}
-.card h3{margin:0;font:800 22px/1.1 "Inter Tight",sans-serif}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;position:relative}
+.at{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:center;box-shadow:0 10px 28px rgba(0,0,0,.08);transition:transform .15s,border-color .15s}
+.at:hover,.at:focus-visible{transform:translateY(-2px);border-color:var(--sun)}
+.at .ic{grid-row:span 2;width:52px;height:52px;border-radius:14px;background:light-dark(#fff3d6,#2b2210);display:grid;place-items:center;font-size:26px}
+.at b{font:800 18px/1.15 "Inter Tight",sans-serif}.at span{color:var(--mut);font-size:14px;line-height:1.35}
+.at .go{grid-column:1/-1;margin-top:10px;background:var(--sun);color:#151515;border-radius:999px;padding:10px 14px;font-weight:700;font-size:15px;text-align:center}
+.sec-tit{display:flex;align-items:center;gap:10px;margin:40px 0 4px}
+.sec-tit .n{width:40px;height:40px;border-radius:12px;background:light-dark(#fff3d6,#2b2210);display:grid;place-items:center;font-size:20px;flex:none}
+h2{font:800 26px "Inter Tight",sans-serif;margin:0}
+.sub{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;padding-bottom:40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.card .top{background:#1d1d1f;color:#fff;padding:16px 18px;border-bottom:4px solid #f6a400}.card .top .tag{color:#f6c45a;opacity:1}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.card h3{margin:4px 0 0;font:800 23px/1.1 "Inter Tight",sans-serif}
+.card .body{padding:16px 18px;display:grid;gap:12px;flex:1;align-content:start}
 .card p{margin:0;color:var(--mut);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:light-dark(#fff3d6,#2b2210)}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.btn{font-weight:600;font-size:15px;padding:11px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-.pri{background:var(--ink);color:var(--bg)}.sec{background:var(--sun);color:#151515}
-.ent{font-size:14px}.ent b{font-variant-numeric:tabular-nums}
+.info{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.info li{display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:15px;align-items:start}
+.info li i{font-style:normal;font-size:18px;line-height:1.3}
+.info li b{font-weight:600}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 18px}
+.btn{font-weight:700;font-size:15px;padding:12px 10px;border-radius:12px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;transition:filter .15s}
+.btn:hover{filter:brightness(.95)}
+.pri{background:var(--sun);color:#151515;box-shadow:0 3px 0 #c98600}
+.sec{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
 .vazio{color:var(--mut)}
 .como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding-bottom:48px}
-.como div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.como div{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:14px;padding:16px}
 .como b{display:block;font:800 17px "Inter Tight",sans-serif;margin-bottom:4px}
 footer{border-top:1px solid var(--line);padding-block:18px;color:var(--mut);font-size:13px}
 </style>
@@ -76,17 +87,18 @@ document.getElementById('cod').addEventListener('keydown',e=>{if(e.key==='Enter'
   <div class="busca"><input id="q" type="search" placeholder="Buscar por nome, bairro ou dormitórios" aria-label="Buscar empreendimento"></div>
 </div></header>
 <main class="band"><div class="wrap">
-  <nav class="atalhos" aria-label="Atalhos">
-    <a class="at" href="pre-atendimento.html"><b>Pré-atendimento</b><span>Ato, parcela e renda: veja o que cabe no bolso</span></a>
-    <a class="at" href="tabelas/politica-comercial-nov26.jpg" target="_blank" rel="noopener"><b>Política comercial</b><span>Bônus, parcelamento e comprometimento de renda</span></a>
-    <a class="at" href="https://forms.gle/s3CKYHiRhEHxPRGeA" target="_blank" rel="noopener"><b>Cadastro de parceiro</b><span>Imobiliária ou corretor PJ, em 2 minutos</span></a>
-    <a class="at" href="https://wa.me/5511917067617" target="_blank" rel="noopener"><b>Falar com a Jéssika</b><span>Dúvida, simulação ou visita agendada</span></a>
+  <div class="sec-tit" style="margin-top:28px"><span class="n" aria-hidden="true">🧰</span><h2>Ferramentas</h2></div>
+  <nav class="atalhos" aria-label="Ferramentas">
+    <a class="at" href="pre-atendimento.html"><span class="ic" aria-hidden="true">🧮</span><b>Simular cliente</b><span>Ato, parcela e renda: veja as unidades que cabem no bolso</span><span class="go">Abrir simulador →</span></a>
+    <a class="at" href="tabelas/politica-comercial-nov26.jpg" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📋</span><b>Política comercial</b><span>Bônus, parcelamento e comprometimento de renda</span><span class="go">Ver política →</span></a>
+    <a class="at" href="https://forms.gle/s3CKYHiRhEHxPRGeA" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📝</span><b>Cadastrar parceiro</b><span>Imobiliária ou corretor PJ, em 2 minutos</span><span class="go">Fazer cadastro →</span></a>
+    <a class="at" href="https://wa.me/5511917067617" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><b>Falar com a Jéssika</b><span>Dúvida, simulação ou visita agendada</span><span class="go">Chamar no WhatsApp →</span></a>
   </nav>
-  <h2 id="empreendimentos">Empreendimentos</h2>
+  <div class="sec-tit"><span class="n" aria-hidden="true">🏢</span><h2 id="empreendimentos">Empreendimentos</h2></div>
   <p class="sub">Tabelas de dezembro de 2026 (data-base 01/12/2026). Confira sempre a tabela vigente antes de fechar proposta.</p>
   <div class="grid" id="grid"></div>
   <p class="vazio" id="vazio" hidden>Nada encontrado. Tente outro nome ou bairro.</p>
-  <h2>Como usar</h2>
+  <div class="sec-tit"><span class="n" aria-hidden="true">💡</span><h2>Como usar</h2></div>
   <div class="como">
     <div><b>No plantão</b>Abra o book no celular para mostrar planta e lazer, e a tabela para escolher a unidade junto com o cliente.</div>
     <div><b>Antes da visita</b>Faça o pré-atendimento com ato, parcela e renda e chegue com 2 ou 3 unidades que cabem no bolso.</div>
@@ -106,13 +118,16 @@ const E=[
 const g=document.getElementById('grid');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const cards=E.map(x=>{
-  const a=el('article','card');a.dataset.k=(x.n+' '+x.t+' '+x.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-  const ch=el('div','chips');x.c.forEach(c=>ch.append(el('span','',c)));
-  const en=el('div','ent');en.append('Entrega ',el('b','',x.ent),' · ',x.parc);
+  const a=el('article','card');a.dataset.k=(x.n+' '+x.t+' '+x.k).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const top=el('div','top');top.append(el('div','tag',x.t),el('h3','',x.n));
+  const body=el('div','body');
+  const ul=el('ul','info');
+  [['📐',x.c.join(' · ')],['🔑','Entrega '+x.ent],['💳',x.parc]].forEach(([i,t])=>{const li=el('li');li.append(el('i','',i),el('span','',t));ul.append(li)});
+  body.append(el('p','',x.d),ul);
   const bt=el('div','btns');
-  const b1=el('a','btn pri','Abrir book ↗');b1.href=x.book;b1.target='_blank';b1.rel='noopener';
-  const b2=el('a','btn sec','Tabela dez/26');b2.href=x.tab;b2.target='_blank';b2.rel='noopener';bt.append(b1,b2);
-  a.append(el('div','tag',x.t),el('h3','',x.n),el('p','',x.d),ch,en,bt);return a});
+  const b1=el('a','btn pri','📘 Abrir book');b1.href=x.book;b1.target='_blank';b1.rel='noopener';
+  const b2=el('a','btn sec','📄 Ver tabela');b2.href=x.tab;b2.target='_blank';b2.rel='noopener';bt.append(b1,b2);
+  a.append(top,body,bt);return a});
 g.append(...cards);
 document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();let n=0;cards.forEach(c=>{const ok=!q||q.split(/\s+/).every(w=>c.dataset.k.includes(w));c.hidden=!ok;if(ok)n++});document.getElementById('vazio').hidden=n>0});
 }

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Artes para Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#111);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#151515,#f1f1f1);--mut:light-dark(#62666d,#a8a8a8);--line:light-dark(#e8e8e4,#2c2c2c);--sun:#f6a400;--sunbg:light-dark(#fff4dc,#2b2210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:#1d1d1f;color:#fff;border-bottom:5px solid var(--sun)}
+.top h1{font:800 clamp(30px,4.6vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0}
+.top p{margin:6px 0 0;max-width:60ch;color:#d6d6d6}
+.voltar{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#1d1d1f;background:var(--sun);padding:8px 14px;border-radius:999px;text-decoration:none;margin-bottom:12px}
+.wrap{max-width:1100px;margin:auto}
+.grid{display:grid;gap:24px}
+@media(min-width:860px){.grid{grid-template-columns:minmax(300px,380px) 1fr;align-items:start}.ficha{position:sticky;top:16px}}
+.ficha{border:2px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.06);border-radius:18px;padding:18px;background:var(--card);display:grid;gap:14px}
+.passo{display:flex;align-items:center;gap:10px;font:700 20px 'Inter Tight',sans-serif;margin:0}
+.passo span{width:30px;height:30px;border-radius:50%;background:#1d1d1f;color:var(--sun);display:grid;place-items:center;font-size:16px;flex:none}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--mut);font-size:13px}
+input,select{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.fmt{display:flex;gap:4px;background:light-dark(#efede8,#222);padding:4px;border-radius:999px;width:fit-content;max-width:100%}
+.fmt button{font:600 14px Inter,sans-serif;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.fmt button[aria-pressed=true]{background:var(--sun);color:#141414;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.prev{border:2px solid var(--line);border-radius:18px;background:var(--card);padding:16px;display:grid;gap:12px;justify-items:center;box-shadow:0 8px 22px rgba(0,0,0,.07)}
+canvas{display:block;width:100%;max-width:400px;height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pri{font:700 17px Inter,sans-serif;border:0;border-radius:12px;padding:14px 18px;min-height:52px;width:100%;max-width:400px;cursor:pointer;background:var(--sun);color:#141414;box-shadow:0 3px 0 #c98600}
+.pri:disabled{opacity:.55}
+.msg{color:#c0392b;font-size:14px;text-align:center;min-height:1em}
+.aviso{font-size:13px;color:var(--mut)}
+.guia{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);font-size:14px}
+.guia summary{font-weight:600;cursor:pointer}
+.guia ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+#gate{max-width:420px;margin:8vh auto;display:grid;gap:12px}
+.erro{color:#c0392b;font-size:14px}
+</style>
+</head>
+<body>
+<div id="gate" class="band" hidden>
+  <h1 style="font:700 34px/1.1 'Inter Tight',sans-serif;margin:0">Artes para Instagram</h1>
+  <p class="aviso" style="margin:0">Área dos corretores da equipe da Jéssika Rovigo. Digite o código uma vez; ele fica salvo neste aparelho.</p>
+  <label for="cod">Código de acesso<input id="cod" type="password" autocomplete="off"></label>
+  <button class="pri" id="entrar" type="button">Entrar</button>
+  <p class="erro" id="codErro" hidden>Código incorreto. Peça o código à Jéssika.</p>
+</div>
+<div id="app" hidden>
+<header class="band top"><div class="wrap">
+  <a class="voltar" href="index.html">← Central do Corretor</a>
+  <h1>Artes para Instagram</h1>
+  <p>Posts e stories dos empreendimentos com o seu nome, CRECI e WhatsApp. Preencha uma vez: os dados ficam salvos neste aparelho.</p>
+</div></header>
+<main class="band"><div class="wrap grid">
+  <form class="ficha" id="ficha" autocomplete="off">
+    <h2 class="passo"><span>1</span>Seus dados</h2>
+    <label for="nm">Nome profissional<input id="nm" maxlength="40" placeholder="Seu nome"></label>
+    <label for="roleName">Identificação<select id="roleName"><option>Corretor de imóveis</option><option>Corretora de imóveis</option></select></label>
+    <label for="reg">CRECI com UF e categoria<small>Ex.: SP 000000-F</small><input id="reg" maxlength="22" placeholder="SP 000000-F"></label>
+    <label for="tel">WhatsApp com DDD<small>Pode digitar só os números</small><input id="tel" type="tel" inputmode="tel" maxlength="20" placeholder="(11) 99999-9999"></label>
+    <h2 class="passo"><span>2</span>Escolha a arte</h2>
+    <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Formato</div>
+    <div class="fmt" id="fmt" role="group" aria-label="Formato da arte"><button type="button" data-f="Feed" aria-pressed="true">Feed 4:5</button><button type="button" data-f="Stories" aria-pressed="false">Stories 9:16</button></div></div>
+    <label for="emp">Empreendimento<select id="emp"></select></label>
+    <label for="sel">Imagem<select id="sel"></select></label>
+    <details class="guia"><summary>Como usar</summary><ol>
+      <li>Preencha nome, CRECI e WhatsApp. Ficam salvos neste aparelho.</li>
+      <li>Escolha o formato, o empreendimento e a imagem.</li>
+      <li>Confira a prévia e toque em “Baixar esta arte”.</li>
+      <li>Para outra arte, troque a imagem ou o formato e baixe de novo.</li>
+      <li>Mande para o celular como documento, para não perder qualidade. Antes de postar, confirme o estoque na Central.</li>
+    </ol></details>
+  </form>
+  <section class="prev" aria-label="Prévia">
+    <h2 class="passo" style="justify-self:start"><span>3</span>Confira e baixe</h2>
+    <canvas id="cv" width="1080" height="1350" aria-label="Prévia da arte"></canvas>
+    <button class="pri" id="one" type="button" disabled>Baixar esta arte</button>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+</div></main>
+</div>
+<script>
+const CODIGO_H='7401d83e57410419d6c3005478da0790f05166780321ed31b416bf79fc043695';
+const data=[{"name":"Sol Moment Picanço","loc":"Picanço   /   Guarulhos","feat":"1 ou 2 dormitórios","dim":"33, 40, 46 ou 50 m²","num":1,"scene":"Fachada","idx":0,"pic":"artes/img/01.jpg"},{"name":"Sol Moment Picanço","loc":"Picanço   /   Guarulhos","feat":"1 ou 2 dormitórios","dim":"33, 40, 46 ou 50 m²","num":2,"scene":"Sala integrada","idx":0,"pic":"artes/img/02.jpg"},{"name":"Sol Moment Picanço","loc":"Picanço   /   Guarulhos","feat":"1 ou 2 dormitórios","dim":"33, 40, 46 ou 50 m²","num":3,"scene":"Piscina","idx":0,"pic":"artes/img/03.jpg"},{"name":"Sol Moment Picanço","loc":"Picanço   /   Guarulhos","feat":"1 ou 2 dormitórios","dim":"33, 40, 46 ou 50 m²","num":4,"scene":"Espaço gourmet","idx":0,"pic":"artes/img/04.jpg"},{"name":"Bosque das Cerejeiras","loc":"Sol Bonsucesso   /   Guarulhos","feat":"2 dormitórios","dim":"34, 37 ou 38 m² • Com ou sem vaga","num":1,"scene":"Piscina","idx":1,"pic":"artes/img/05.jpg"},{"name":"Bosque das Cerejeiras","loc":"Sol Bonsucesso   /   Guarulhos","feat":"2 dormitórios","dim":"34, 37 ou 38 m² • Com ou sem vaga","num":2,"scene":"Fachada","idx":1,"pic":"artes/img/06.jpg"},{"name":"Bosque das Cerejeiras","loc":"Sol Bonsucesso   /   Guarulhos","feat":"2 dormitórios","dim":"34, 37 ou 38 m² • Com ou sem vaga","num":3,"scene":"Sala integrada","idx":1,"pic":"artes/img/07.jpg"},{"name":"Bosque das Cerejeiras","loc":"Sol Bonsucesso   /   Guarulhos","feat":"2 dormitórios","dim":"34, 37 ou 38 m² • Com ou sem vaga","num":4,"scene":"Quarto do decorado","idx":1,"pic":"artes/img/08.jpg"},{"name":"Sol Connection Mooca","loc":"Mooca   /   São Paulo","feat":"1 ou 2 dormitórios","dim":"29 a 56 m² • Opções com terraço","num":1,"scene":"Fachada residencial","idx":2,"pic":"artes/img/09.jpg"},{"name":"Sol Connection Mooca","loc":"Mooca   /   São Paulo","feat":"1 ou 2 dormitórios","dim":"29 a 56 m² • Opções com terraço","num":2,"scene":"Sala integrada","idx":2,"pic":"artes/img/10.jpg"},{"name":"Sol Connection Mooca","loc":"Mooca   /   São Paulo","feat":"1 ou 2 dormitórios","dim":"29 a 56 m² • Opções com terraço","num":3,"scene":"Piscina infantil","idx":2,"pic":"artes/img/11.jpg"},{"name":"Sol Connection Mooca","loc":"Mooca   /   São Paulo","feat":"1 ou 2 dormitórios","dim":"29 a 56 m² • Opções com terraço","num":4,"scene":"Fachada à noite","idx":2,"pic":"artes/img/12.jpg"},{"name":"Sol Clube Maia","loc":"Centro   /   Guarulhos","feat":"2 ou 3 dormitórios","dim":"41, 46 ou 58 m² • Terraço","num":1,"scene":"Portaria","idx":3,"pic":"artes/img/13.jpg"},{"name":"Sol Clube Maia","loc":"Centro   /   Guarulhos","feat":"2 ou 3 dormitórios","dim":"41, 46 ou 58 m² • Terraço","num":2,"scene":"Sala de estar","idx":3,"pic":"artes/img/14.jpg"},{"name":"Sol Clube Maia","loc":"Centro   /   Guarulhos","feat":"2 ou 3 dormitórios","dim":"41, 46 ou 58 m² • Terraço","num":3,"scene":"Terraço","idx":3,"pic":"artes/img/15.jpg"},{"name":"Sol Clube Maia","loc":"Centro   /   Guarulhos","feat":"2 ou 3 dormitórios","dim":"41, 46 ou 58 m² • Terraço","num":4,"scene":"Piscina","idx":3,"pic":"artes/img/16.jpg"},{"name":"Bosque dos Jequitibás","loc":"Sol Bonsucesso   /   Guarulhos","feat":"2 dormitórios","dim":"Opções com vaga de garagem","num":1,"scene":"Portaria","idx":4,"pic":"artes/img/17.jpg"},{"name":"Bosque dos Jequitibás","loc":"Sol Bonsucesso   /   Guarulhos","feat":"2 dormitórios","dim":"Opções com vaga de garagem","num":2,"scene":"Fachada","idx":4,"pic":"artes/img/18.jpg"},{"name":"Bosque dos Jequitibás","loc":"Sol Bonsucesso   /   Guarulhos","feat":"2 dormitórios","dim":"Opções com vaga de garagem","num":3,"scene":"Sala integrada","idx":4,"pic":"artes/img/19.jpg"},{"name":"Bosque dos Jequitibás","loc":"Sol Bonsucesso   /   Guarulhos","feat":"2 dormitórios","dim":"Opções com vaga de garagem","num":4,"scene":"Piscina","idx":4,"pic":"artes/img/20.jpg"},{"name":"Eleven Jaçanã","loc":"Jaçanã   /   São Paulo","feat":"Casas de 2 dormitórios","dim":"Condomínio fechado com 11 casas","num":1,"scene":"Casas","idx":5,"pic":"artes/img/21.jpg"},{"name":"Eleven Jaçanã","loc":"Jaçanã   /   São Paulo","feat":"Casas de 2 dormitórios","dim":"Condomínio fechado com 11 casas","num":2,"scene":"Entrada","idx":5,"pic":"artes/img/22.jpg"},{"name":"Eleven Jaçanã","loc":"Jaçanã   /   São Paulo","feat":"Casas de 2 dormitórios","dim":"Condomínio fechado com 11 casas","num":3,"scene":"Sala e escada","idx":5,"pic":"artes/img/23.jpg"},{"name":"Eleven Jaçanã","loc":"Jaçanã   /   São Paulo","feat":"Casas de 2 dormitórios","dim":"Condomínio fechado com 11 casas","num":4,"scene":"Sala de estar","idx":5,"pic":"artes/img/24.jpg"},{"name":"Residencial Olimpo","loc":"Macedo   /   Guarulhos","feat":"1, 2 ou 3 dormitórios","dim":"35, 47 ou 58 m²","num":1,"scene":"Portaria","idx":6,"pic":"artes/img/25.jpg"},{"name":"Residencial Olimpo","loc":"Macedo   /   Guarulhos","feat":"1, 2 ou 3 dormitórios","dim":"35, 47 ou 58 m²","num":2,"scene":"Cozinha integrada","idx":6,"pic":"artes/img/26.jpg"},{"name":"Residencial Olimpo","loc":"Macedo   /   Guarulhos","feat":"1, 2 ou 3 dormitórios","dim":"35, 47 ou 58 m²","num":3,"scene":"Hall social","idx":6,"pic":"artes/img/27.jpg"},{"name":"Residencial Olimpo","loc":"Macedo   /   Guarulhos","feat":"1, 2 ou 3 dormitórios","dim":"35, 47 ou 58 m²","num":4,"scene":"Piscina","idx":6,"pic":"artes/img/28.jpg"},{"name":"Residencial Ville Belle","loc":"Vila Silveira   /   Guarulhos","feat":"1 ou 2 dormitórios","dim":"30, 46 ou 47 m² • Com vaga","num":1,"scene":"Piscina","idx":7,"pic":"artes/img/29.jpg"},{"name":"Residencial Ville Belle","loc":"Vila Silveira   /   Guarulhos","feat":"1 ou 2 dormitórios","dim":"30, 46 ou 47 m² • Com vaga","num":2,"scene":"Fachada","idx":7,"pic":"artes/img/30.jpg"},{"name":"Residencial Ville Belle","loc":"Vila Silveira   /   Guarulhos","feat":"1 ou 2 dormitórios","dim":"30, 46 ou 47 m² • Com vaga","num":3,"scene":"Sala integrada","idx":7,"pic":"artes/img/31.jpg"},{"name":"Residencial Ville Belle","loc":"Vila Silveira   /   Guarulhos","feat":"1 ou 2 dormitórios","dim":"30, 46 ou 47 m² • Com vaga","num":4,"scene":"Portaria","idx":7,"pic":"artes/img/32.jpg"},{"name":"Residencial Allegro","loc":"Picanço   /   Guarulhos","feat":"100% vendido","dim":"2 dormitórios • 48 ou 57 m²","num":1,"scene":"Piscina","idx":8,"pic":"artes/img/33.jpg"},{"name":"Residencial Allegro","loc":"Picanço   /   Guarulhos","feat":"100% vendido","dim":"2 dormitórios • 48 ou 57 m²","num":2,"scene":"Sala de jantar","idx":8,"pic":"artes/img/34.jpg"},{"name":"Residencial Allegro","loc":"Picanço   /   Guarulhos","feat":"100% vendido","dim":"2 dormitórios • 48 ou 57 m²","num":3,"scene":"Varanda","idx":8,"pic":"artes/img/35.jpg"},{"name":"Residencial Allegro","loc":"Picanço   /   Guarulhos","feat":"100% vendido","dim":"2 dormitórios • 48 ou 57 m²","num":4,"scene":"Portaria","idx":8,"pic":"artes/img/36.jpg"},{"name":"Edifício Privilege","loc":"Vila Rio   /   Guarulhos","feat":"2 dormitórios","dim":"48 ou 55 m² • Com vaga","num":1,"scene":"Portaria","idx":9,"pic":"artes/img/37.jpg"},{"name":"Edifício Privilege","loc":"Vila Rio   /   Guarulhos","feat":"2 dormitórios","dim":"48 ou 55 m² • Com vaga","num":2,"scene":"Varanda","idx":9,"pic":"artes/img/38.jpg"},{"name":"Edifício Privilege","loc":"Vila Rio   /   Guarulhos","feat":"2 dormitórios","dim":"48 ou 55 m² • Com vaga","num":3,"scene":"Piscina","idx":9,"pic":"artes/img/39.jpg"},{"name":"Edifício Privilege","loc":"Vila Rio   /   Guarulhos","feat":"2 dormitórios","dim":"48 ou 55 m² • Com vaga","num":4,"scene":"Churrasqueira","idx":9,"pic":"artes/img/40.jpg"},{"name":"Excelence","loc":"Vila Sirena   /   Guarulhos","feat":"100% vendido","dim":"50 m² • 2 vagas","num":1,"scene":"Piscina","idx":10,"pic":"artes/img/41.jpg"},{"name":"Excelence","loc":"Vila Sirena   /   Guarulhos","feat":"100% vendido","dim":"50 m² • 2 vagas","num":2,"scene":"Fachada","idx":10,"pic":"artes/img/42.jpg"},{"name":"Via Monteiro","loc":"Centro   /   Guarulhos","feat":"Studios ou apartamentos","dim":"27, 36 ou 58 m²","num":1,"scene":"Piscina","idx":11,"pic":"artes/img/43.jpg"},{"name":"Via Monteiro","loc":"Centro   /   Guarulhos","feat":"Studios ou apartamentos","dim":"27, 36 ou 58 m²","num":2,"scene":"Fachada","idx":11,"pic":"artes/img/44.jpg"},{"name":"Via Monteiro","loc":"Centro   /   Guarulhos","feat":"Studios ou apartamentos","dim":"27, 36 ou 58 m²","num":3,"scene":"Studio","idx":11,"pic":"artes/img/45.jpg"},{"name":"Via Monteiro","loc":"Centro   /   Guarulhos","feat":"Studios ou apartamentos","dim":"27, 36 ou 58 m²","num":4,"scene":"Terraço","idx":11,"pic":"artes/img/46.jpg"},{"name":"Gran Vittá Residencial","loc":"Vila Augusta   /   Guarulhos","feat":"2 dormitórios","dim":"47 ou 49 m² • Com vaga","num":1,"scene":"Portaria","idx":12,"pic":"artes/img/47.jpg"},{"name":"Gran Vittá Residencial","loc":"Vila Augusta   /   Guarulhos","feat":"2 dormitórios","dim":"47 ou 49 m² • Com vaga","num":2,"scene":"Fachada","idx":12,"pic":"artes/img/48.jpg"},{"name":"Gran Vittá Residencial","loc":"Vila Augusta   /   Guarulhos","feat":"2 dormitórios","dim":"47 ou 49 m² • Com vaga","num":3,"scene":"Varanda gourmet","idx":12,"pic":"artes/img/49.jpg"},{"name":"Gran Vittá Residencial","loc":"Vila Augusta   /   Guarulhos","feat":"2 dormitórios","dim":"47 ou 49 m² • Com vaga","num":4,"scene":"Piscina","idx":12,"pic":"artes/img/50.jpg"}];
+const $=s=>document.getElementById(s),c=$('cv'),x=c.getContext('2d'),sel=$('sel'),emp=$('emp'),one=$('one'),msg=$('msg');
+let fmt='Feed';const pics={};
+function pic(i){if(!pics[i]){const p=new Image();p.src=data[i].pic;pics[i]=p}return pics[i]}
+const nomes=[...new Set(data.map(d=>d.name))];
+nomes.forEach(n=>emp.add(new Option(n+(data.find(d=>d.name===n).feat.includes('%')?' • 100% vendido':''),n)));
+function fillSel(){sel.innerHTML='';data.forEach((d,i)=>{if(d.name===emp.value)sel.add(new Option(d.scene,i))})}
+function phone(){let s=$('tel').value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return /^(\d{2})(\d{4,5})(\d{4})$/.test(s)?s.replace(/^(..)(.*)(....)$/,'($1) $2-$3'):''}
+const INK='#1d1d1f',SUN='#f6a400',PAPER='#ffffff',SOFT='#f7f7f5',GREY='#bdbdbd';
+function box(col,y,h){x.fillStyle=col;x.fillRect(0,y,1080,h)}
+function line(t,y,size,col,w8='600',fam='Inter',left=108,w=864){do{x.font=w8+' '+(size--)+'px "'+fam+'"'}while(x.measureText(t).width>w&&size>20);x.fillStyle=col;x.fillText(t,left,y,w)}
+function photo(p,h,i){const z=Math.max(1080/p.width,h/p.height);x.drawImage(p,(1080-p.width*z)/2,p.height>p.width?-30:(h-p.height*z)/2,p.width*z,p.height*z)}
+function shade(y0,y1){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#1d1d1f00');g.addColorStop(.65,'#1d1d1fd9');g.addColorStop(1,INK);box(g,y0,y1-y0)}
+function sign(yName,yRole,yTel,sz){
+  line($('nm').value.trim()||'Seu nome',yName,sz[0],INK,'800','Inter Tight');
+  line($('roleName').value+'   •   CRECI '+($('reg').value.trim().replace(/^creci\s*/i,'')||'SP ______-F'),yRole,sz[1],'#555','500');
+  line(phone()||'(DD) _____-____',yTel,sz[2],INK,'800','Inter Tight');
+}
+function draw(){
+  const i=+sel.value,d=data[i],p=pic(i),sold=d.feat.includes('%');
+  if(!p.complete||!p.naturalWidth){p.onload=draw;return}
+  if(fmt==='Feed'){
+    c.height=1350;box(INK,0,1350);photo(p,665,i);shade(285,665);box(INK,665,330);
+    line(d.scene,537,40,'#ffffff','600');
+    line(d.loc.toUpperCase(),610,30,SUN,'700');
+    line(d.name,712,78,'#ffffff','800','Inter Tight');
+    line(d.feat,790,44,'#ffffff','500');line(d.dim,845,36,GREY,'500');
+    line(sold?'Conheça outros projetos pelo WhatsApp':'Consulte a disponibilidade pelo WhatsApp',938,38,SUN,'700');
+    box(PAPER,995,355);x.fillStyle=SUN;x.fillRect(0,995,1080,12);
+    x.fillStyle=SUN;x.fillRect(108,1050,74,6);
+    sign(1130,1180,1262,[50,30,60]);
+    line('EQUIPE JÉSSIKA ROVIGO  •  SOL CONSTRUTORA',1318,22,'#8a8a8a','700');return;
+  }
+  c.height=1920;box(INK,0,1920);photo(p,875,i);shade(400,875);box(INK,875,475);
+  line(d.scene,712,46,'#ffffff','600');
+  line(d.loc.toUpperCase(),806,32,SUN,'700');
+  line(d.name,925,84,'#ffffff','800','Inter Tight');
+  line(d.feat,1015,48,'#ffffff','500');line(d.dim,1080,38,GREY,'500');
+  x.fillStyle=SUN;x.fillRect(108,1142,74,6);
+  line(sold?'Quer conhecer outros projetos da Sol?':'Quer consultar a disponibilidade?',1228,42,SUN,'700');
+  line('Fale comigo pelo WhatsApp',1290,34,'#ffffff','500');
+  box(PAPER,1350,570);x.fillStyle=SUN;x.fillRect(0,1350,1080,14);
+  sign(1478,1536,1626,[54,33,66]);
+  line('EQUIPE JÉSSIKA ROVIGO  •  SOL CONSTRUTORA',1810,26,'#8a8a8a','700');
+}
+function salvarDados(){try{localStorage.setItem('solartes',JSON.stringify({nm:$('nm').value,role:$('roleName').value,reg:$('reg').value,tel:$('tel').value}))}catch(e){}}
+function carregarDados(){try{const v=JSON.parse(localStorage.getItem('solartes')||'{}');if(v.nm)$('nm').value=v.nm;if(v.role)$('roleName').value=v.role;if(v.reg)$('reg').value=v.reg;if(v.tel)$('tel').value=v.tel}catch(e){}}
+function refresh(){msg.textContent='';draw()}
+function save(blob,name){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+async function run(){
+  if(!phone()||$('nm').value.trim().length<2||!/[0-9]/.test($('reg').value)){msg.textContent='Confira o nome, o WhatsApp com DDD e o CRECI.';return}
+  one.disabled=true;
+  try{const i=+sel.value;await pic(i).decode();draw();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));if(!b)throw Error();save(b,'Equipe Jessika Rovigo - '+fmt+' - '+data[i].name+' - '+data[i].scene+'.jpg')}
+  catch(e){msg.textContent='Não foi possível salvar. Tente de novo.'}
+  finally{one.disabled=false}
+}
+function iniciar(){
+  carregarDados();fillSel();
+  document.querySelectorAll('#fmt button').forEach(b=>b.addEventListener('click',()=>{fmt=b.dataset.f;document.querySelectorAll('#fmt button').forEach(y=>y.setAttribute('aria-pressed',y===b));refresh()}));
+  emp.addEventListener('change',()=>{fillSel();refresh()});sel.addEventListener('change',refresh);
+  ['nm','roleName','reg','tel'].forEach(id=>$(id).addEventListener('input',()=>{salvarDados();refresh()}));
+  $('roleName').addEventListener('change',()=>{salvarDados();refresh()});
+  $('ficha').addEventListener('submit',e=>e.preventDefault());
+  Promise.all([document.fonts.load('800 60px "Inter Tight"'),document.fonts.load('600 40px Inter'),document.fonts.load('500 40px Inter'),document.fonts.load('700 40px Inter'),pic(0).decode()]).catch(()=>{}).then(()=>{refresh();one.disabled=false;one.onclick=run});
+}
+function abrir(){$('gate').hidden=true;$('app').hidden=false;iniciar()}
+let ok=false;try{ok=localStorage.getItem('solpa')==='1'}catch(e){}
+if(ok)abrir();else $('gate').hidden=false;
+const tentar=async()=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('cod').value.replace(/\s+/g,'').toUpperCase()));if([...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')===CODIGO_H){try{localStorage.setItem('solpa','1')}catch(e){}abrir()}else $('codErro').hidden=false};
+$('entrar').addEventListener('click',tentar);
+$('cod').addEventListener('keydown',e=>{if(e.key==='Enter')tentar()});
+</script>
+</body>
+</html>

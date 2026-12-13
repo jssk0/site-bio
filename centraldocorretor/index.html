@@ -59,6 +59,23 @@ h2{font:800 26px "Inter Tight",sans-serif;margin:0}
 .como b{display:block;font:800 17px "Inter Tight",sans-serif;margin-bottom:4px}
 footer{border-top:1px solid var(--line);padding-block:18px;color:var(--mut);font-size:13px}
 </style>
+<style id="contornos">
+/* Regra da Jéssika 13/12: tudo bem delimitado */
+:root{--edge:light-dark(#cfccc4,#3a3a3a);--field:light-dark(#b9b6ad,#4a4a4a)}
+input,select{border:2px solid var(--field)!important;background:light-dark(#fff,#111)!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.06)}
+input:focus,select:focus{outline:none;border-color:#f6a400!important;box-shadow:0 0 0 4px rgba(246,164,0,.25)!important}
+input::placeholder{color:light-dark(#9a9a9a,#777)}
+.busca input{border:3px solid #151515!important;box-shadow:0 6px 16px rgba(0,0,0,.18)!important}
+.at{border-color:var(--edge)!important;box-shadow:0 10px 28px rgba(0,0,0,.12)!important}
+.at .ic{border:2px solid #f6c45a}
+.card{border-color:var(--edge)!important;box-shadow:0 10px 28px rgba(0,0,0,.12)!important}
+.card .body p{background:light-dark(#fbfaf7,#161616);border:1px solid light-dark(#e2dfd7,#333);border-radius:10px;padding:10px 12px}
+.info{background:light-dark(#fbfaf7,#161616);border:2px solid light-dark(#e2dfd7,#333);border-radius:12px;padding:12px!important}
+.sec{border-width:2px!important;box-shadow:0 3px 0 light-dark(#151515,#f1f1f1)}
+.como div{border:2px solid var(--edge)!important;border-left:6px solid #f6a400!important;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.sec-tit .n{border:2px solid #f6c45a}
+#gate input{border:2px solid var(--field)!important}
+</style>
 </head>
 <body class="locked">
 <style>body.locked>*:not(#gate):not(script):not(style){display:none!important}#gate{display:none;max-width:420px;margin:12vh auto;padding:0 16px;gap:12px}body.locked #gate{display:grid}#gate input{font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}#gate button{font:700 16px 'Inter Tight',sans-serif;padding:12px;border:0;border-radius:10px;background:var(--sun);color:#151515;cursor:pointer}#gate .erro{color:#c0392b;margin:0}</style>

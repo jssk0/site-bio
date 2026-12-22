@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quando vai ser o seu último aluguel? | Jéssika Rovigo</title>
+<meta name="description" content="Responda em 1 minuto e descubra a sua data, com quanto da entrada você já tem. Teste gratuito.">
+<link rel="canonical" href="https://jessikarovigo.com.br/ultimoaluguel/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://jessikarovigo.com.br/ultimoaluguel/">
+<meta property="og:title" content="Quando vai ser o seu último aluguel?"><meta property="og:description" content="Responda em 1 minuto e descubra a sua data, com quanto da entrada você já tem. Teste gratuito.">
+<meta property="og:image" content="https://jessikarovigo.com.br/ultimoaluguel/capa.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sol:#f6a400;--ink:light-dark(#1d1d1f,#f4f2ee);--bg:light-dark(#fff,#141415);--mut:light-dark(#55534f,#b9b5ad);--edge:light-dark(#8f8b82,#66625b);--card:light-dark(#f4f1ea,#212123);--field:light-dark(#fff,#111112);--soft:light-dark(#ffedc2,#3a2c0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:620px;margin:auto}
+header{background:var(--sol);color:#1d1d1f;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:26px}
+h1{font:800 clamp(30px,7vw,46px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:10px 0 0;font-size:17px}
+main{padding-block:22px 30px;display:grid;gap:20px}
+.box{border:2px solid var(--edge);border-radius:16px;background:var(--card);box-shadow:0 10px 26px rgba(0,0,0,.14);padding:20px;display:grid;gap:16px}
+h2{font:800 24px/1.15 "Inter Tight",Inter,sans-serif;margin:0;text-wrap:balance}h3{font:800 19px/1.2 "Inter Tight",Inter,sans-serif;margin:0}
+p{margin:0}.mut{color:var(--mut);font-size:15px}
+.prog{height:14px;border:2px solid var(--edge);border-radius:8px;background:var(--field);overflow:hidden}.prog i{display:block;height:100%;background:var(--sol)}
+input,textarea{font:600 20px Inter,sans-serif;width:100%;min-height:56px;padding:10px 14px;border:2px solid var(--edge);border-radius:10px;background:var(--field);color:var(--ink)}
+textarea{font-size:16px;font-weight:400;min-height:130px}
+::placeholder{font-weight:400;color:var(--mut);opacity:1}
+:focus-visible{outline:4px solid rgba(246,164,0,.6);outline-offset:2px}
+button,.bt{font:700 18px Inter,sans-serif;min-height:56px;padding:12px 16px;border:2px solid #1d1d1f;border-radius:12px;background:var(--sol);color:#1d1d1f;cursor:pointer;display:grid;place-items:center;text-align:center;text-decoration:none;box-shadow:0 4px 0 #1d1d1f;width:100%}
+.alt{background:var(--field);color:var(--ink);border-color:var(--edge);box-shadow:none}
+.wa{background:#136c39;color:#fff;border-color:#0b4524;box-shadow:0 4px 0 #0b4524}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.erro{color:light-dark(#a3221a,#ff9d94);font-weight:600}
+.topo{background:#1d1d1f;color:#fff;margin:-20px -20px 0;padding:22px 20px;border-radius:14px 14px 0 0;display:grid;gap:6px}
+.topo h2{font-size:clamp(30px,8vw,40px)}.topo p{color:#e4e0d7}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.num div{border:2px solid var(--edge);border-radius:12px;background:var(--field);padding:12px}
+.num b{display:block;font:800 clamp(19px,5.4vw,24px)/1.2 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}.num span{font-size:14px;color:var(--mut)}
+.blo{border:2px solid var(--edge);border-radius:12px;background:var(--field);padding:14px;display:grid;gap:4px}
+.pre{background:var(--soft);border:2px solid var(--sol);border-radius:14px;padding:16px;display:grid;gap:12px}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.mes{display:grid;grid-template-columns:5.6em 1fr 6.2em;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.mes>span:last-child{text-align:right;font-weight:700}
+.bar{height:22px;border:2px solid var(--edge);border-radius:6px;background:var(--field);overflow:hidden}.bar i{display:block;height:100%;background:var(--sol)}
+.folha{justify-self:center;width:min(100%,290px);border:2px solid #1d1d1f;border-radius:14px;overflow:hidden;background:#fff;color:#1d1d1f;text-align:center;box-shadow:0 5px 0 #d9d2c2,0 10px 0 #b9b2a3,0 22px 34px rgba(0,0,0,.4);margin:6px 0 14px}
+.folha b{display:block;background:var(--sol);font:800 26px/1 "Inter Tight",Inter,sans-serif;padding:16px 10px 12px;border-bottom:2px solid #1d1d1f}
+.folha b::before{content:"";display:block;height:10px;margin:0 22% 10px;border:solid #1d1d1f;border-width:0 10px;border-radius:3px}
+.folha strong{display:block;font:800 clamp(38px,13vw,56px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;padding:26px 10px 28px}
+.topo .fr{font:700 20px/1.35 Inter,sans-serif;color:#fff;text-align:center;text-wrap:balance}.topo .mi{font-size:14px;text-align:center}
+.pct{font:800 clamp(54px,18vw,76px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tri{display:flex;height:34px;border:2px solid var(--edge);border-radius:9px;overflow:hidden;background:var(--field)}.tri i{display:block;height:100%;background:var(--sol)}.tri i+i{border-left:2px solid #1d1d1f}
+.cena{font:700 21px/1.35 "Inter Tight",Inter,sans-serif;text-wrap:balance}
+summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}details[open] summary{margin-bottom:8px}summary::before{content:"+";font-size:24px;margin-right:10px}details[open] summary::before{content:"–"}
+footer{border-top:2px solid var(--edge);padding-block:18px 30px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="band"><div class="in"><h1 id="tit">Quando vai ser o seu último aluguel?</h1><p id="stit">Responda em 1 minuto e descubra a sua data.</p></div></header>
+<main class="band"><div class="in" id="app"></div></main>
+<footer class="band"><div class="in"><p>Teste gratuito de Jéssika Rovigo, corretora de imóveis em Guarulhos, CRECI-SP 314237. Aqui ninguém pede pagamento para simular ou aprovar.</p><br>Estimativa para orientação, sem valor de proposta ou aprovação. Faixa, juros, subsídio, FGTS e valor financiado dependem da análise da Caixa e do imóvel. A data usa a previsão de entrega da obra, que pode mudar. Esta página não guarda suas respostas. Regras e preços consultados em dezembro de 2026, para Guarulhos. As taxas menores aprovadas em 17/12/2026 ainda dependem de regulamentação e não entraram na conta.</div></footer>
+<script>
+{
+const ZAP='5511917067617',MIN=270000,MINP=410000;   // preços de partida consultados em dez/2026: na planta e pronto para morar
+const F=[[2160,275e3,4.25,4.75,'Faixa 1'],[2850,275e3,4.5,5,'Faixa 1'],[3200,275e3,4.75,5.25,'Faixa 1'],[3500,275e3,5,5.5,'Faixa 2'],[4000,275e3,5.5,6,'Faixa 2'],[5000,275e3,6.5,7,'Faixa 2'],[9600,4e5,7.66,8.16,'Faixa 3'],[13000,6e5,10,10,'Faixa 4']];
+const app=document.getElementById('app'),R=v=>'R$\u00a0'+Math.round(v).toLocaleString('pt-BR'),mil=v=>Math.floor(v/1000)*1000;
+// Fluxo na planta (política comercial Sol nov/26): banco + FGTS + assinatura >= 80%; o resto em parcelas até as chaves, com mensal de até 30% da renda
+const ate=(y,m)=>{const d=new Date();return Math.max(1,(y-d.getFullYear())*12+m-1-d.getMonth())};
+const CURTA=ate(2027,9),LONGA=ate(2029,6);                       // meses até as chaves: obra que entrega antes e obra mais longa
+const cap=a=>Math.min(a.mes||Infinity,.3*a.renda);               // parcela única: vale na obra e no banco, até 30% da renda
+function base(a){
+  const {renda,cot,fgts,tem}=a,ent=a.ent+a.car,k=tem?-1:F.findIndex(x=>renda<=x[0]),f=k<0?undefined:F[k],fg=cot?fgts:0;
+  const pv=j=>j<11?cap(a)*.9*(1-Math.pow(1+j/1200,-420))/(j/1200):cap(a)*.9/(1/420+j/1200);
+  return {f,fg,e:ent+fg,j:f?(cot?f[2]:f[3]):11.49,pv};
+}
+function pronto(a){                                              // imóvel pronto: entrada inteira na compra, FGTS já entra, banco começa no mês seguinte
+  const b=base(a),op=(b.f?[[b.f[1],b.j,b.f[4]],[6e5,10,'Faixa 4']]:[[Infinity,11.49]]).map(([t,j,nome])=>{const pv=b.pv(j);return {p:mil(Math.min(t,pv+b.e,b.e/.2)),pv,nome}});
+  const o=op.reduce((x,y)=>y.p>x.p?y:x),fin=Math.min(o.pv,.8*o.p),usaF=Math.min(b.fg,o.p-fin);
+  return {tipo:'pronto',O:0,faixa:o.nome,pv:o.pv,e:b.e,alvo:o.p,fin,usaF,ato:o.p-fin-usaF,resto:0,mens:0,g:0,antes:0,direto:0,parc:cap(a)*fin/o.pv,r:'pronto'};
+}
+function planta(a,O){
+  const b=base(a),{renda,mes}=a,ent=a.ent+a.car,{f,fg,e}=b,pv=b.pv(b.j),teto=f?f[1]:Infinity,lim=cap(a),C=lim*O;
+  const cabe=mil(Math.min(teto,pv+e+C,(pv+e)/.8,(e+C)/.2)),ok=cabe>=MIN,alvo=ok?cabe:MIN,fin=Math.min(pv,.8*alvo);
+  const g=ok?0:Math.max(0,Math.ceil(Math.max(.8*alvo-fin-e,alvo-fin-e-C)/100)*100);
+  const usaF=Math.min(fg,alvo-fin),ato=Math.min(ent+g,alvo-fin-usaF),resto=Math.max(0,alvo-fin-usaF-ato);
+  const antes=Math.ceil(g/lim);
+  return {tipo:'planta',O,faixa:f&&f[4],pv,e,lim,corta:mes>.3*renda,alvo,fin,usaF,ato,resto,mens:resto/O,g,antes,direto:Math.max(0,alvo-fin-e)/O,parc:lim*fin/pv,r:ok?'pronto':antes<=12?'falta':'prep'};
+}
+function sim(a){                                                 // qd: 0 mudar logo, 1 em cerca de 1 ano, 2 pode esperar a obra
+  const ja=pronto(a);
+  if(a.qd===0&&ja.alvo>=MINP)return {...ja,ja:ja.alvo};
+  const c=planta(a,CURTA),l=planta(a,LONGA);
+  if(a.qd===1&&c.r==='pronto')return {...c,ja:ja.alvo};
+  if(a.qd<2){const x=c.r==='pronto'?c:l;return {...x,ja:ja.alvo,r:x.r==='pronto'?'etapas':x.r}}
+  return {...l,ja:ja.alvo};
+}
+const cod=a=>'p-'+[a.renda,a.ent,a.mes,a.fgts].map(v=>v.toString(36)).join('-')+'-'+(a.cot?1:0)+(a.tem?1:0)+a.qd+a.mora+a.quem+'-'+a.car.toString(36)+'-'+a.alu.toString(36);
+function ler(s){const m=/p-([0-9a-z]+)-([0-9a-z]+)-([0-9a-z]+)-([0-9a-z]+)-([01])([01])([0-2])?([0-3])?([0-2])?(?![0-9a-z])(?:-([0-9a-z]+))?(?:-([0-9a-z]+))?/i.exec(s||'');if(!m)return null;
+  const [renda,ent,mes,fgts]=m.slice(1,5).map(x=>parseInt(x,36));return renda>=1000&&renda<1e8?{renda,ent,mes,fgts,cot:m[5]==='1',tem:m[6]==='1',qd:m[7]?+m[7]:2,mora:m[8]?+m[8]:3,quem:m[9]?+m[9]:0,car:m[10]?parseInt(m[10],36):0,alu:m[11]?parseInt(m[11],36):0}:null}
+const Q=[
+ {k:'mora',t:'Onde você mora hoje?',s:'É daqui que a sua data começa.',op:['Pago aluguel','Moro com a família','Moro em um imóvel meu','Outra situação']},
+ {k:'alu',t:'Quanto é o seu aluguel?',s:'Some o condomínio, se você paga.',p:'Ex.: R$ 1.500',se:a=>a.mora===0},
+ {k:'quem',t:'Quem vai morar no apê novo?',s:'',op:['Só eu','Eu e mais uma pessoa','Nós e as crianças']},
+ {k:'qd',t:'Quando você precisa se mudar?',s:'Isso muda o tipo de apê e a forma de pagar.',op:['Preciso me mudar logo, em até 6 meses','Em cerca de 1 ano','Posso esperar 2 ou 3 anos']},
+ {k:'renda',t:'Qual é a renda da família por mês?',s:'Some a renda bruta de quem vai comprar junto.',p:'Ex.: R$ 6.000',min:1000},
+ {k:'ent',t:'Quanto você já tem guardado para a entrada?',s:'Conte só o dinheiro. Se ainda não começou, deixe em branco.',p:'R$ 0'},
+ {k:'tc',t:'Você tem um carro quitado para dar na entrada?',s:'O carro quitado pode valer como parte da entrada, depois de uma avaliação.',sn:1},
+ {k:'car',t:'Quanto vale o seu carro?',s:'Pode ser aproximado. O valor final sai na avaliação.',p:'Ex.: R$ 30.000',se:a=>a.tc},
+ {k:'cot',t:'Você tem 3 anos ou mais de carteira assinada?',s:'Pode somar empregos diferentes. É o que permite usar o FGTS.',sn:1},
+ {k:'fgts',t:'Quanto você tem de FGTS?',s:'Dá para ver no aplicativo FGTS. Se não souber, deixe em branco.',p:'R$ 0',se:a=>a.cot}];
+let A={renda:0,ent:0,mes:0,cot:false,fgts:0,tem:false,qd:2,tc:false,car:0,mora:0,alu:0,quem:0},n=0,feito=false;
+const topo=()=>window.scrollTo(0,0),cab=(t,s)=>{document.getElementById('tit').textContent=t;document.getElementById('stit').textContent=s};
+function pergunta(foco){
+  const q=Q[n];cab(n&&A.mora?'Quando você pega a chave do seu apê?':'Quando vai ser o seu último aluguel?','Responda em 1 minuto e descubra a sua data.');
+  app.innerHTML=`<form class="box"><div class="prog" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${n}"><i style="width:${100*(n+.5)/Q.length}%"></i></div>
+  <h2 id="q">${q.t}</h2><p class="mut">${typeof q.s==='function'?q.s(A):q.s}</p>${q.op?q.op.map((o,i)=>`<button type="button" class="alt" data-o="${i}">${o}</button>`).join(''):q.sn?`<div class="dois"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>`:
+  `<input id="v" inputmode="numeric" aria-labelledby="q" autocomplete="off" placeholder="${typeof q.p==='function'?q.p(A):q.p}" value="${A[q.k]?R(A[q.k]):''}"><p class="erro" id="er" role="alert" hidden>Digite a renda do mês inteiro, a partir de R$ 1.000.</p><button>Continuar</button>`}${n?'<button type="button" class="alt" id="vol">Voltar</button>':''}</form>`;
+  const v=document.getElementById('v'),fm=app.querySelector('form');
+  if(v){v.oninput=()=>{const d=v.value.replace(/\D/g,'').slice(0,7);v.value=d?R(+d):''};if(foco)v.focus()}
+  fm.onsubmit=e=>{e.preventDefault();if(!v)return;const x=+v.value.replace(/\D/g,'')||0;if(q.min&&x<q.min){document.getElementById('er').hidden=false;return}A[q.k]=x;anda(1)};
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A[q.k]=b.dataset.v==='1';if(q.k==='cot'&&!A.cot)A.fgts=0;if(q.k==='tc'&&!A.tc)A.car=0;anda(1)});
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{A[q.k]=+b.dataset.o;if(q.k==='mora'){A.tem=A.mora===2;if(A.mora)A.alu=0}anda(1)});
+  const vo=document.getElementById('vol');if(vo)vo.onclick=()=>anda(-1);
+}
+function anda(d){do{n+=d}while(Q[n]&&Q[n].se&&!Q[n].se(A));if(n>=Q.length){feito=true;resultado()}else pergunta(true);topo()}
+const prazo=m=>m===1?'1 mês':m+' meses';
+const dataDe=s=>{const d=new Date(),x=new Date(d.getFullYear(),d.getMonth()+s.O+s.antes,1),m=x.toLocaleDateString('pt-BR',{month:'long'});return {m:m[0].toUpperCase()+m.slice(1),mm:m,a:x.getFullYear()}};
+const temData=s=>s.tipo==='pronto'||s.antes<=12;
+function resultado(){
+  const s=sim(A),pr=s.tipo==='pronto',ok=temData(s),D=dataDe(s),al=A.mora===0;cab('O seu resultado','Feito com as suas respostas.');
+  const leve=!pr&&ok&&s.alvo>MIN?(MIN-Math.min(s.pv,.8*MIN)-s.e)/s.O:Infinity;   // parcela da obra no apê de entrada
+  const ent=s.alvo-s.fin,din=Math.min(A.ent,ent),fg=Math.min(s.usaF,ent-din),ca=Math.min(A.car,Math.max(0,ent-din-fg)),pct=Math.min(100,Math.floor(100*(din+fg+ca)/ent));
+  const folha=ok?`<div class="folha"><b>${pr?'Pronto para morar':D.a}</b><strong>${pr?'Já cabe':D.m}</strong></div>`:`<div class="folha"><b>Sua data</b><strong>Em aberto</strong></div>`;
+  const fr=!ok?'Ela aparece quando você destravar um ponto. É este aqui embaixo.':pr?(al?'Seu último aluguel pode estar a poucos meses.':'A chave do seu apê pode estar a poucos meses.'):al?'Esse pode ser o mês do seu último aluguel.':A.mora===2?'Esse pode ser o mês da chave do seu próximo apê.':'Esse pode ser o mês em que você pega a chave do seu canto.';
+  const parte=[[din,'em dinheiro'],[fg,'no FGTS'],[ca,'no carro']].filter(x=>x[0]>0);
+  const vira=pct>=100?'<h3>Sua entrada já está completa</h3><p>O que mais segura quem quer comprar, você já resolveu.</p>':
+    `<h3>${pct>=10?'Você achava que faltava a entrada inteira?':'Você não precisa ter a entrada inteira'}</h3>`+(pct>=10?`<div class="pct">${pct}%</div><p>da entrada <b>você já tem</b>: ${parte.map(x=>R(x[0])+' '+x[1]).join(', ').replace(/, ([^,]*)$/,' e $1')}.</p><div class="tri" aria-hidden="true">${parte.map(x=>`<i style="width:${100*x[0]/ent}%"></i>`).join('')}</div>`:'')+
+    (ok&&s.resto?`<p>${pct>=10?'O resto':'Na planta, ela'} vira ${s.O} parcelas de ${R(s.mens)} durante a obra.${s.antes?` Antes, você junta ${R(s.g)} em ${prazo(s.antes)}.`:''}</p>`:'');
+  const cena=['Um endereço no seu nome. Você decide a cor da parede e até quando fica.','A porta fecha e a casa é de vocês. O primeiro jantar pode ser no chão mesmo.','O quarto das crianças com a cor que elas escolherem. E a escola não muda porque o dono pediu a casa.'][A.quem];
+  const no=ok?'':`<div class="blo"><h3>O ponto que trava</h3><p>${s.pv<.8*MIN?`Sua renda sozinha financia perto de ${R(mil(s.pv))}, e os apês novos começam perto de ${R(MIN)}. Somar a renda com alguém da família é o que mais aproxima a data.`:`Ainda faltam cerca de ${R(s.g)} para assinar. FGTS, 13º e carro quitado também contam.`}</p></div>`;
+  const dois=al&&A.alu&&ok&&!pr&&s.resto?`<div class="blo"><h3>Até lá, sem susto</h3><p>Durante a obra, aluguel e parcela correm juntos: ${R(A.alu)} mais ${R(s.mens)}, ou <b>${R(A.alu+s.mens)}</b> por mês.${A.alu+s.mens>.5*A.renda?' É mais da metade da sua renda.':''} ${leve<s.mens-100?(leve>0?`Quer mais folga? Em um apê de ${R(MIN)}, a parcela da obra cai para ${R(leve)}. `:`Quer mais folga? Em um apê de ${R(MIN)}, o que você já tem cobre a entrada, sem parcela na obra. `):''}Depois das chaves, fica só a parcela de um apê seu.</p></div>`:'';
+  const passo=!ok?'Peça o planejamento. Ele mostra o que ajustar primeiro e em que ordem.':pr?'Separar os documentos e conhecer um apê pronto.':s.r==='etapas'?(A.qd?'Um apê que entrega em cerca de 1 ano ainda não cabe, mas este cabe. O próximo passo é conhecer um decorado.':'Um apê pronto ainda não cabe hoje, mas este cabe. O próximo passo é conhecer um decorado.'):s.antes?'Começar a juntar neste mês e já conhecer um decorado, para saber pelo que está guardando.':'Conhecer um decorado e ver se você se imagina morando lá.';
+  const extra=[A.car?'O valor do carro depende da avaliação da construtora.':'',A.tem?'Como você já tem imóvel, a conta usa o financiamento comum.':!s.faixa?'Sua renda passa do limite do programa, então a conta usa o financiamento comum.':A.renda<=5000?'Na sua faixa pode haver subsídio, um desconto do governo que não está nesta conta.':''].join(' ');
+  const L=(k,v)=>`<div class="mes" style="grid-template-columns:1fr auto"><span>${k}</span><span>${v}</span></div>`;
+  const msg='Oi! Fiz o teste do último aluguel'+(ok&&!pr?' e minha data é '+D.mm+' de '+D.a:'')+'. Quero meu planejamento completo.\nMeu código: '+cod(A);
+  app.innerHTML=`<section class="box"><div class="topo">${folha}<p class="fr">${fr}</p>${ok&&!pr?'<p class="mi">Pela previsão de entrega da obra.</p>':''}</div>
+  ${no}<div class="blo">${vira}</div><p class="cena">${cena}</p>${dois}
+  <div class="blo"><h3>O próximo passo é pequeno</h3><p>${passo}</p></div>
+  <div class="pre"><h3>Receba seu planejamento completo</h3><p>Uma página só sua: o que pagar em cada etapa, como baixar a parcela e os documentos para separar. É grátis.</p><a class="bt wa" target="_blank" rel="noopener" href="https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}">Quero meu planejamento no WhatsApp</a></div>
+  <details class="blo"><summary>Ver a conta</summary>${L(s.g?'Apê usado na conta':'Apê que cabe, até',R(s.alvo))}${L('Financiamento',R(s.fin))}${L('Entrada total',R(ent))}${pr?'':L('Parcela na obra',s.resto?R(s.mens):'Sem parcela')}${L('Parcela do banco, depois',R(s.parc))}<p class="mut">${s.faixa?'Faixa provável no Minha Casa Minha Vida: '+s.faixa+'. ':''}${extra}</p></details>
+  <button type="button" class="alt" id="de">Refazer o teste</button></section>`;
+  document.getElementById('de').onclick=()=>{n=0;feito=false;pergunta();topo()};
+}
+function plano(a){
+  const s=sim(a),hj=new Date(),dt=m=>new Date(hj.getFullYear(),hj.getMonth()+m,1).toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}).replace('. de ','/').replace(' de ','/');
+  const pr=s.tipo==='pronto',OBRA=s.O||1;cab('Seu planejamento completo',pr?'O que você paga em cada etapa do apê pronto.':'O que você paga em cada etapa do apê na planta.');
+  const L=(k,v,o)=>`<div class="mes" style="grid-template-columns:1fr auto"><span>${k}${o?`<br><span class="mut">${o}</span>`:''}</span><span>${v}</span></div>`;
+  const cash=Math.min(s.ato,a.ent+s.g),uc=s.ato-cash;
+  const ini=s.antes<=60?s.antes:0,anos=Math.floor(OBRA/12),ref=anos?Math.floor(Math.min(a.renda*.5,s.resto*.4/anos)/100)*100:0;
+  const tot=s.ato+s.resto,st=Math.max(1,Math.ceil(OBRA/6)),ms=[0];for(let m=st;m<OBRA;m+=st)ms.push(m);ms.push(OBRA);
+  const linhas=ms.map(m=>{const v=s.ato+s.mens*m;return `<div class="mes"><span>${m?ini?'Mês '+m:dt(m):'Assinatura'}</span><div class="bar"><i style="width:${tot?100*v/tot:0}%"></i></div><span>${R(v)}</span></div>`}).join('');
+  app.innerHTML=`<section class="box">${s.g?`<div class="pre"><h3>Antes de assinar</h3><p>Junte mais <b>${R(s.g)}</b>.${s.antes<=60?` Guardando ${R(s.lim)} por mês, leva ${prazo(s.antes)}.`:' Somar a renda com alguém da família pode diminuir esse valor.'}</p></div>`:''}
+  <h2>Apê de ${R(s.alvo)}</h2><div class="blo" style="gap:12px">${pr?L('1. Na compra, sua entrada',R(cash))+(uc?L('E entra o seu carro',R(uc),'Depois da avaliação e do laudo cautelar'):'')+(s.usaF?L('E entra o seu FGTS',R(s.usaF)):'')+L('2. O banco paga',R(s.fin),'Financiamento'+(s.faixa?', '+s.faixa:''))+L('3. Todo mês, já morando',R(s.parc)+'/mês','Parcela do banco, estimada'):L('1. Na assinatura',cash?R(cash):'A combinar',cash?'':uc?'Mesmo com o carro, há um valor inicial':'Combine a primeira parcela para esta data')+(uc?L('Na primeira parcela, o carro',R(uc),'Depois da avaliação e do laudo cautelar'):'')+(s.resto?L('2. Durante a obra',R(s.mens)+'/mês',OBRA+' parcelas, total de '+R(s.resto)):L('2. Durante a obra','Sem parcela'))+L('3. Nas chaves, o banco paga',R(s.fin),'Financiamento'+(s.faixa?', '+s.faixa:''))+(s.usaF?L('E entra o seu FGTS',R(s.usaF)):'')+L('4. Depois das chaves',R(s.parc)+'/mês','Parcela do banco, estimada')}</div>
+  ${a.alu&&s.resto?`<div class="pre"><h3>Aluguel e parcela juntos</h3><p>Até as chaves, são ${R(a.alu)} de aluguel mais ${R(s.mens)} de parcela: ${R(a.alu+s.mens)} por mês. Depois, fica só a parcela do banco.</p></div>`:s.r==='etapas'?`<div class="pre"><h3>Onde morar até as chaves</h3><p>São cerca de ${s.O} meses. ${s.resto?`Fique onde está ou alugue por um valor que deixe ${R(s.mens)} livres todo mês para a entrada.`:'Sua entrada já está completa, então o aluguel é o único custo até lá.'}</p></div>`:''}
+  ${pr?'':`<p class="mut">As parcelas da obra têm correção mensal pelo índice da construção, o INCC, então sobem um pouco com o tempo. A conta considera ${OBRA} meses entre a assinatura e as chaves.</p>`}
+  ${s.resto&&ref>=500?`<h2>Quer uma parcela menor?</h2><div class="blo"><p>Usando o 13º para um reforço de <b>${R(ref)}</b> por ano, a parcela da obra cai de ${R(s.mens)} para <b>${R((s.resto-ref*anos)/OBRA)}</b> por mês.</p></div>`:''}
+  ${s.resto?`<h2>Sua entrada sendo paga</h2><div class="blo" style="gap:10px">${linhas}</div>`:''}
+  <p class="mut">Deixe também uma reserva para os custos de documentação, como ITBI e registro.</p>
+  <h2>Documentos para separar</h2><div class="blo"><ul><li>RG e CPF, ou CNH, de quem vai comprar</li><li>Certidão de estado civil</li>${a.quem===2?'<li>Certidão de nascimento das crianças</li>':''}<li>Comprovante de endereço dos últimos 60 dias</li><li>3 últimos holerites. Autônomo: 6 últimos extratos da conta corrente</li><li>Imposto de Renda completo e recibo de entrega, se você declara</li>${a.cot?'<li>Carteira de trabalho e extrato do FGTS</li>':''}${a.car?'<li>Documento e fotos do carro, e depois o laudo cautelar</li>':''}</ul></div><p class="mut">O banco pode pedir outros documentos.</p>
+  <div class="pre"><h3>Quer ver um apê que cabe neste planejamento?</h3><a class="bt wa" target="_blank" rel="noopener" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Oi! Vi meu planejamento e quero conhecer um apê que cabe nele.\nMeu código: '+cod(a))}">Quero ver as opções</a></div></section>`;
+}
+function responder(){
+  cab('Enviar o planejamento ao cliente','Cole a mensagem que chegou no WhatsApp.');
+  app.innerHTML=`<section class="box"><h2>1. Mensagem do cliente</h2><textarea id="tx" aria-label="Mensagem do cliente" placeholder="Cole aqui a mensagem com o código"></textarea><div id="rs"><p class="mut">A resposta pronta aparece aqui.</p></div></section>`;
+  document.getElementById('tx').oninput=e=>{const a=ler(e.target.value),rs=document.getElementById('rs');if(!a){rs.innerHTML='<p class="mut">Ainda não achei o código. Ele começa com p-.</p>';return}
+    const s=sim(a),c=cod(a),t='Oi! Seu planejamento está pronto:\n'+location.href.split('#')[0]+'#'+c+'\n\nDá uma olhada e me conta: faz sentido para você?';
+    rs.innerHTML=`<div class="box" style="box-shadow:none"><h3>${s.tipo==='pronto'?'Pode comprar um pronto':temData(s)?'Data: '+dataDe(s).mm+' de '+dataDe(s).a:'Data em aberto'}</h3><p>${['Paga aluguel'+(a.alu?' de '+R(a.alu):''),'Mora com a família','Já tem imóvel','Não disse onde mora'][a.mora]}, ${['vai morar só','vai morar com mais uma pessoa','vai morar com crianças'][a.quem]}. Renda ${R(a.renda)}, entrada com FGTS${a.car?' e carro':''} ${R(s.e)}${a.car?' (carro '+R(a.car)+')':''}, parcela de até ${R(s.lim||cap(a))}. ${['Precisa se mudar logo','Quer mudar em cerca de 1 ano','Pode esperar 2 ou 3 anos'][a.qd]}. ${s.g?'Faltam '+R(s.g)+' na assinatura.':'Cabe até '+R(s.alvo)+'.'}</p><h2>2. Resposta pronta</h2><textarea id="out" readonly aria-label="Resposta pronta"></textarea><button type="button" id="cp">Copiar resposta</button><a class="bt alt" href="#${c}">Ver o planejamento do cliente</a></div>`;
+    const o=document.getElementById('out');o.value=t;document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(t);ev.target.textContent='Copiado'}catch(x){o.focus();o.select();ev.target.textContent='Selecionei o texto: use Ctrl+C'}}};
+}
+function rota(){const h=location.hash.slice(1),a=ler(h);if(a)plano(a);else if(h==='responder')responder();else if(feito)resultado();else pergunta();topo()}
+addEventListener('hashchange',rota);rota();
+}
+</script>
+
+</body>
+</html>

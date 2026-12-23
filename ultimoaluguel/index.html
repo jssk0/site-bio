@@ -70,7 +70,8 @@ const C=window.ATENDE||{slug:'jessika',nome:'Jéssika',com:'a Jéssika',zap:'551
 const F=[[2160,275e3,4.25,4.75,'Faixa 1'],[2850,275e3,4.5,5,'Faixa 1'],[3200,275e3,4.75,5.25,'Faixa 1'],[3500,275e3,5,5.5,'Faixa 2'],[4000,275e3,5.5,6,'Faixa 2'],[5000,275e3,6.5,7,'Faixa 2'],[9600,4e5,7.66,8.16,'Faixa 3'],[13000,6e5,10,10,'Faixa 4']];
 // Contato: chave pública da Donna, que só permite registrar o teste, nunca ler
 const API='https://c--0747b959-f907-461d-b3f1-b7a449e3e69e-prod.lovable.cloud/rest/v1/rpc/',KEY='sb_publishable_tGlTXGXrVQxChVACit_GJA_dARhKGBk';
-const rpc=(f,b)=>fetch(API+f,{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(x=>x.ok?x.text():'').then(t=>t?JSON.parse(t):null).catch(()=>null);
+// tenta até 3 vezes; keepalive só no toque da visita, que abre o WhatsApp (alguns celulares recusam keepalive entre sites)
+const rpc=(f,b,k,t=0)=>fetch(API+f,{method:'POST',keepalive:!!k,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(x=>{if(!x.ok)throw 0;return x.text()}).then(v=>v?JSON.parse(v):null).catch(()=>t<2?new Promise(r=>setTimeout(r,k?0:1500*(t+1))).then(()=>rpc(f,b,false,t+1)):null);
 let P=null,reg=Promise.resolve(null);                            // pessoa que está fazendo o teste e o registro dela
 const app=document.getElementById('app'),R=v=>'R$\u00a0'+Math.round(v).toLocaleString('pt-BR'),mil=v=>Math.floor(v/1000)*1000;
 // Fluxo na planta (política comercial Sol nov/26): banco + FGTS + assinatura >= 80%; o resto em parcelas até as chaves, com mensal de até 30% da renda
@@ -179,7 +180,7 @@ function resultado(){
   ${fim}
   <details class="blo"><summary>Ver a conta</summary>${L(s.g?'Apê usado na conta':'Apê que cabe, até',R(s.alvo))}${L('Financiamento',R(s.fin))}${L('Entrada total',R(ent))}${pr?'':L('Parcela na obra',s.resto?R(s.mens):'Sem parcela')}${L('Parcela do banco, depois',R(s.parc))}<p class="mut">${s.faixa?'Faixa provável no Minha Casa Minha Vida: '+s.faixa+'. ':''}${extra}</p></details>
   <button type="button" class="alt" id="de">Refazer o teste</button></section>`;
-  app.querySelectorAll('[data-dia]').forEach(x=>x.onclick=()=>{reg.then(v=>v&&v.id&&rpc('teste_aluguel_visita',{p_id:v.id,p_dia:x.dataset.dia}))});
+  app.querySelectorAll('[data-dia]').forEach(x=>x.onclick=()=>{reg.then(v=>v&&v.id&&rpc('teste_aluguel_visita',{p_id:v.id,p_dia:x.dataset.dia},true))});
   document.getElementById('de').onclick=()=>{n=0;feito=false;pergunta();topo()};
 }
 function plano(a){

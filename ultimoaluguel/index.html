@@ -34,6 +34,7 @@ button,.bt{font:700 18px Inter,sans-serif;min-height:56px;padding:12px 16px;bord
 .alt{background:var(--field);color:var(--ink);border-color:var(--edge);box-shadow:none}
 .wa{background:#136c39;color:#fff;border-color:#0b4524;box-shadow:0 4px 0 #0b4524}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cp{display:grid;gap:6px;font-weight:600}.ac{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:2px solid var(--edge);border-radius:10px;background:var(--field);padding:12px}.ac input{width:26px;min-height:26px;height:26px;margin:0;padding:0}
 .erro{color:light-dark(#a3221a,#ff9d94);font-weight:600}
 .topo{background:#1d1d1f;color:#fff;margin:-20px -20px 0;padding:22px 20px;border-radius:14px 14px 0 0;display:grid;gap:6px}
 .topo h2{font-size:clamp(30px,8vw,40px)}.topo p{color:#e4e0d7}
@@ -61,11 +62,16 @@ footer{border-top:2px solid var(--edge);padding-block:18px 30px;font-size:14px;c
 <body>
 <header class="band"><div class="in"><h1 id="tit">Quando vai ser o seu último aluguel?</h1><p id="stit">Responda em 1 minuto e descubra a sua data.</p></div></header>
 <main class="band"><div class="in" id="app"></div></main>
-<footer class="band"><div class="in"><p>Teste gratuito de Jéssika Rovigo, corretora de imóveis em Guarulhos, CRECI-SP 314237. Aqui ninguém pede pagamento para simular ou aprovar.</p><br>Estimativa para orientação, sem valor de proposta ou aprovação. Faixa, juros, subsídio, FGTS e valor financiado dependem da análise da Caixa e do imóvel. A data usa a previsão de entrega da obra, que pode mudar. Esta página não guarda suas respostas. Regras e preços consultados em dezembro de 2026, para Guarulhos. As taxas menores aprovadas em 17/12/2026 ainda dependem de regulamentação e não entraram na conta.</div></footer>
+<footer class="band"><div class="in"><p>Teste gratuito de Jéssika Rovigo, corretora de imóveis em Guarulhos, CRECI-SP 314237. Aqui ninguém pede pagamento para simular ou aprovar.</p><br>Estimativa para orientação, sem valor de proposta ou aprovação. Faixa, juros, subsídio, FGTS e valor financiado dependem da análise da Caixa e do imóvel. A data usa a previsão de entrega da obra, que pode mudar. Seu nome, WhatsApp e respostas ficam guardados só para o contato que você autorizou. Para apagar, peça pelo WhatsApp (11) 91706-7617. Regras e preços consultados em dezembro de 2026, para Guarulhos. As taxas menores aprovadas em 17/12/2026 ainda dependem de regulamentação e não entraram na conta.</div></footer>
 <script>
 {
-const ZAP='5511917067617',MIN=270000,MINP=410000;   // preços de partida consultados em dez/2026: na planta e pronto para morar
+// Quem atende: um bloco por link (o do corretor troca slug, nome e zap)
+const C=window.ATENDE||{slug:'jessika',nome:'Jéssika',com:'a Jéssika',zap:'5511917067617'},ZAP=C.zap,MIN=270000,MINP=410000;   // preços de partida consultados em dez/2026: na planta e pronto para morar
 const F=[[2160,275e3,4.25,4.75,'Faixa 1'],[2850,275e3,4.5,5,'Faixa 1'],[3200,275e3,4.75,5.25,'Faixa 1'],[3500,275e3,5,5.5,'Faixa 2'],[4000,275e3,5.5,6,'Faixa 2'],[5000,275e3,6.5,7,'Faixa 2'],[9600,4e5,7.66,8.16,'Faixa 3'],[13000,6e5,10,10,'Faixa 4']];
+// Contato: chave pública da Donna, que só permite registrar o teste, nunca ler
+const API='https://c--0747b959-f907-461d-b3f1-b7a449e3e69e-prod.lovable.cloud/rest/v1/rpc/',KEY='sb_publishable_tGlTXGXrVQxChVACit_GJA_dARhKGBk';
+const rpc=(f,b)=>fetch(API+f,{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(x=>x.ok?x.text():'').then(t=>t?JSON.parse(t):null).catch(()=>null);
+let P=null,reg=Promise.resolve(null);                            // pessoa que está fazendo o teste e o registro dela
 const app=document.getElementById('app'),R=v=>'R$\u00a0'+Math.round(v).toLocaleString('pt-BR'),mil=v=>Math.floor(v/1000)*1000;
 // Fluxo na planta (política comercial Sol nov/26): banco + FGTS + assinatura >= 80%; o resto em parcelas até as chaves, com mensal de até 30% da renda
 const ate=(y,m)=>{const d=new Date();return Math.max(1,(y-d.getFullYear())*12+m-1-d.getMonth())};
@@ -125,9 +131,28 @@ function pergunta(foco){
   app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{A[q.k]=+b.dataset.o;if(q.k==='mora'){A.tem=A.mora===2;if(A.mora)A.alu=0}anda(1)});
   const vo=document.getElementById('vol');if(vo)vo.onclick=()=>anda(-1);
 }
-function anda(d){do{n+=d}while(Q[n]&&Q[n].se&&!Q[n].se(A));if(n>=Q.length){feito=true;resultado()}else pergunta(true);topo()}
+function anda(d){do{n+=d}while(Q[n]&&Q[n].se&&!Q[n].se(A));if(n>=Q.length){if(P)abrir();else contato()}else pergunta(true);topo()}
+const fone=v=>{const d=v.replace(/\D/g,'').replace(/^(?:0055|55(?=\d{10,11}$))/,'').replace(/^0+/,'').slice(0,11);return {d,ok:/^[1-9][0-9]9[0-9]{8}$/.test(d),f:d.length>7?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d}};
+function contato(){
+  const ok=temData(sim(A));cab(ok?'Sua data está pronta':'Seu resultado está pronto','Falta só dizer quem está fazendo o teste.');
+  app.innerHTML=`<form class="box" novalidate><div class="prog" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="96"><i style="width:96%"></i></div>
+  <h2>Quem está fazendo o teste?</h2><p class="mut">O resultado abre logo depois.</p>
+  <label class="cp">Seu nome<input id="nm" autocomplete="name" maxlength="60" placeholder="Ex.: Ana Souza"></label>
+  <label class="cp">Seu WhatsApp<input id="tl" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 90000-0000"></label>
+  <label class="ac"><input type="checkbox" id="ac"><span>Autorizo ${C.com}${C.slug==='jessika'?' e a equipe dela':' e a equipe da Jéssika Rovigo'} a guardar minhas respostas e me chamar no WhatsApp sobre este resultado.</span></label>
+  <p class="erro" id="er" role="alert" hidden></p><button>Ver meu resultado</button><button type="button" class="alt" id="vol">Voltar</button></form>`;
+  const g=i=>document.getElementById(i),er=(t,i)=>{g('er').textContent=t;g('er').hidden=false;g(i).focus()};
+  g('tl').oninput=()=>{g('tl').value=fone(g('tl').value).f};g('vol').onclick=()=>anda(-1);
+  app.querySelector('form').onsubmit=e=>{e.preventDefault();const nome=g('nm').value.trim(),t=fone(g('tl').value);
+    if((nome.match(/\p{L}/gu)||[]).length<2)return er('Escreva o seu nome.','nm');if(!t.ok)return er('Confira o WhatsApp: DDD e 9 números.','tl');if(!g('ac').checked)return er('Marque a autorização para ver o resultado.','ac');
+    P={nome,tel:t.d};abrir();topo()};
+}
+function abrir(){                                                // o resultado abre na hora; se o registro falhar, a pessoa não percebe
+  const s=sim(A),D=dataDe(s),d=!temData(s)?'aberto':s.tipo==='pronto'?'pronto':D.a+'-'+String(D.n).padStart(2,'0');
+  feito=true;reg=rpc('teste_aluguel_registrar',{p_slug:C.slug,p_nome:P.nome,p_phone:P.tel,p_codigo:cod(A),p_data:d,p_aceite:true});resultado();
+}
 const prazo=m=>m===1?'1 mês':m+' meses';
-const dataDe=s=>{const d=new Date(),x=new Date(d.getFullYear(),d.getMonth()+s.O+s.antes,1),m=x.toLocaleDateString('pt-BR',{month:'long'});return {m:m[0].toUpperCase()+m.slice(1),mm:m,a:x.getFullYear()}};
+const dataDe=s=>{const d=new Date(),x=new Date(d.getFullYear(),d.getMonth()+s.O+s.antes,1),m=x.toLocaleDateString('pt-BR',{month:'long'});return {m:m[0].toUpperCase()+m.slice(1),mm:m,n:x.getMonth()+1,a:x.getFullYear()}};
 const temData=s=>s.tipo==='pronto'||s.antes<=12;
 function resultado(){
   const s=sim(A),pr=s.tipo==='pronto',ok=temData(s),D=dataDe(s),al=A.mora===0;cab('O seu resultado','Feito com as suas respostas.');
@@ -142,16 +167,19 @@ function resultado(){
   const cena=['Um endereço no seu nome. Você decide a cor da parede e até quando fica.','A porta fecha e a casa é de vocês. O primeiro jantar pode ser no chão mesmo.','O quarto das crianças com a cor que elas escolherem. E a escola não muda porque o dono pediu a casa.'][A.quem];
   const no=ok?'':`<div class="blo"><h3>O ponto que trava</h3><p>${s.pv<.8*MIN?`Sua renda sozinha financia perto de ${R(mil(s.pv))}, e os apês novos começam perto de ${R(MIN)}. Somar a renda com alguém da família é o que mais aproxima a data.`:`Ainda faltam cerca de ${R(s.g)} para assinar. FGTS, 13º e carro quitado também contam.`}</p></div>`;
   const dois=al&&A.alu&&ok&&!pr&&s.resto?`<div class="blo"><h3>Até lá, sem susto</h3><p>Durante a obra, aluguel e parcela correm juntos: ${R(A.alu)} mais ${R(s.mens)}, ou <b>${R(A.alu+s.mens)}</b> por mês.${A.alu+s.mens>.5*A.renda?' É mais da metade da sua renda.':''} ${leve<s.mens-100?(leve>0?`Quer mais folga? Em um apê de ${R(MIN)}, a parcela da obra cai para ${R(leve)}. `:`Quer mais folga? Em um apê de ${R(MIN)}, o que você já tem cobre a entrada, sem parcela na obra. `):''}Depois das chaves, fica só a parcela de um apê seu.</p></div>`:'';
-  const passo=!ok?'Peça o planejamento. Ele mostra o que ajustar primeiro e em que ordem.':pr?'Separar os documentos e conhecer um apê pronto.':s.r==='etapas'?(A.qd?'Um apê que entrega em cerca de 1 ano ainda não cabe, mas este cabe. O próximo passo é conhecer um decorado.':'Um apê pronto ainda não cabe hoje, mas este cabe. O próximo passo é conhecer um decorado.'):s.antes?'Começar a juntar neste mês e já conhecer um decorado, para saber pelo que está guardando.':'Conhecer um decorado e ver se você se imagina morando lá.';
+  const passo=!ok?'Descobrir o que ajustar primeiro, e em que ordem.':pr?'Separar os documentos e conhecer um apê pronto.':s.r==='etapas'?(A.qd?'Um apê que entrega em cerca de 1 ano ainda não cabe, mas este cabe. O próximo passo é conhecer um decorado.':'Um apê pronto ainda não cabe hoje, mas este cabe. O próximo passo é conhecer um decorado.'):s.antes?'Começar a juntar neste mês e já conhecer um decorado, para saber pelo que está guardando.':'Conhecer um decorado e ver se você se imagina morando lá.';
   const extra=[A.car?'O valor do carro depende da avaliação da construtora.':'',A.tem?'Como você já tem imóvel, a conta usa o financiamento comum.':!s.faixa?'Sua renda passa do limite do programa, então a conta usa o financiamento comum.':A.renda<=5000?'Na sua faixa pode haver subsídio, um desconto do governo que não está nesta conta.':''].join(' ');
   const L=(k,v)=>`<div class="mes" style="grid-template-columns:1fr auto"><span>${k}</span><span>${v}</span></div>`;
-  const msg='Oi! Fiz o teste do último aluguel'+(ok&&!pr?' e minha data é '+D.mm+' de '+D.a:'')+'. Quero meu planejamento completo.\nMeu código: '+cod(A);
+  const ola='Oi, '+C.nome+'! Fiz o teste do último aluguel'+(!ok?'':pr?' e já cabe um apê pronto':(al?' e minha data deu ':' e a data da minha chave deu ')+D.mm+' de '+D.a)+'. ',zap=t=>`https://wa.me/${ZAP}?text=${encodeURIComponent(ola+t+'\nMeu código: '+cod(A))}`;
+  const fim=ok?`<div class="pre"><h3>Quando fica melhor para conhecer um decorado com ${C.com}?</h3><p>É sem compromisso. No dia, você recebe seu planejamento completo: o que pagar em cada etapa e os documentos para separar.</p><div class="dois"><a class="bt wa" data-dia="sabado" target="_blank" rel="noopener" href="${zap('Quero conhecer um decorado no sábado de manhã.')}">Sábado<br>de manhã</a><a class="bt wa" data-dia="domingo" target="_blank" rel="noopener" href="${zap('Quero conhecer um decorado no domingo de manhã.')}">Domingo<br>de manhã</a></div><p class="mut">O horário é confirmado pelo WhatsApp.</p></div>`:
+    `<div class="pre"><h3>Quer saber por onde começar?</h3><p>${C.nome} mostra o que ajustar primeiro para a sua data aparecer. É grátis.</p><a class="bt wa" target="_blank" rel="noopener" href="${zap('Quero saber por onde começar.')}">Quero começar</a></div>`;
   app.innerHTML=`<section class="box"><div class="topo">${folha}<p class="fr">${fr}</p>${ok&&!pr?'<p class="mi">Pela previsão de entrega da obra.</p>':''}</div>
   ${no}<div class="blo">${vira}</div><p class="cena">${cena}</p>${dois}
   <div class="blo"><h3>O próximo passo é pequeno</h3><p>${passo}</p></div>
-  <div class="pre"><h3>Receba seu planejamento completo</h3><p>Uma página só sua: o que pagar em cada etapa, como baixar a parcela e os documentos para separar. É grátis.</p><a class="bt wa" target="_blank" rel="noopener" href="https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}">Quero meu planejamento no WhatsApp</a></div>
+  ${fim}
   <details class="blo"><summary>Ver a conta</summary>${L(s.g?'Apê usado na conta':'Apê que cabe, até',R(s.alvo))}${L('Financiamento',R(s.fin))}${L('Entrada total',R(ent))}${pr?'':L('Parcela na obra',s.resto?R(s.mens):'Sem parcela')}${L('Parcela do banco, depois',R(s.parc))}<p class="mut">${s.faixa?'Faixa provável no Minha Casa Minha Vida: '+s.faixa+'. ':''}${extra}</p></details>
   <button type="button" class="alt" id="de">Refazer o teste</button></section>`;
+  app.querySelectorAll('[data-dia]').forEach(x=>x.onclick=()=>{reg.then(v=>v&&v.id&&rpc('teste_aluguel_visita',{p_id:v.id,p_dia:x.dataset.dia}))});
   document.getElementById('de').onclick=()=>{n=0;feito=false;pergunta();topo()};
 }
 function plano(a){
